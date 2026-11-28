@@ -103,6 +103,8 @@ export function Premium({ sections, email, resumeHref, github, linkedin }: Premi
     const header = document.querySelector<HTMLElement>(".sk-header")
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let lastY = window.scrollY
+    let dir = 0
+    let travel = 0
     let ticking = false
 
     const onScroll = () => {
@@ -111,10 +113,17 @@ export function Premium({ sections, email, resumeHref, github, linkedin }: Premi
       requestAnimationFrame(() => {
         const y = window.scrollY
         if (header) {
-          const goingDown = y > lastY + 4
-          const goingUp = y < lastY - 4
-          if (y < 160 || goingUp) header.removeAttribute("data-hidden")
-          else if (goingDown) header.setAttribute("data-hidden", "true")
+          // Direction must hold for a stretch before the bar moves, so small reversals from
+          // trackpads or smooth scrolling never make it flicker.
+          const d = y - lastY
+          if (d !== 0) {
+            const sign = d > 0 ? 1 : -1
+            if (sign !== dir) { dir = sign; travel = 0 }
+            travel += Math.abs(d)
+          }
+          const engaged = header.matches(":hover, :focus-within")
+          if (y < 160 || (dir < 0 && travel > 48) || engaged) header.removeAttribute("data-hidden")
+          else if (dir > 0 && travel > 140) header.setAttribute("data-hidden", "true")
         }
         if (!reduce) root.style.setProperty("--sy", String(Math.round(y * 0.08)))
         lastY = y

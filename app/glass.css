@@ -3147,9 +3147,9 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
 .gl-gal__stage { --mx: 0; --my: 0; position: relative; margin-top: clamp(24px, 3vw, 48px); perspective: 1400px; }
 .gl-gal__card {
   position: absolute; left: var(--x); top: var(--y); padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); text-align: left;
-  translate: calc(-50% + var(--mx) * var(--d) * -34px) calc(-50% + var(--my) * var(--d) * -22px);
+  translate: calc(-50% + var(--mx) * var(--d) * -20px) calc(-50% + var(--my) * var(--d) * -12px);
   rotate: var(--r);
-  transition: translate .9s var(--water-ease), scale .6s var(--water-spring), rotate .6s var(--water-ease);
+  transition: scale .6s var(--water-spring), rotate .6s var(--water-ease);
   animation: gl-gal-float var(--fd) ease-in-out var(--fo) infinite alternate;
 }
 .gl-gal__frame { display: block; padding: 7px; border-radius: 26px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.85); box-shadow: var(--lg-rim), 0 30px 50px -26px rgba(29,29,31,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-radius 1s var(--water-ease), box-shadow .5s; }
@@ -3159,7 +3159,7 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
 .gl-gal__card:hover .gl-gal__frame { border-radius: 36px 22px 32px 24px; box-shadow: var(--lg-rim), 0 50px 70px -26px rgba(47,109,246,.45); }
 .gl-gal__card:hover .gl-gal__cap, .gl-gal__card:focus-visible .gl-gal__cap { opacity: 1; transform: none; }
 .gl-gal__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 28px; }
-@keyframes gl-gal-float { from { margin-top: -9px; } to { margin-top: 9px; } }
+@keyframes gl-gal-float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
 
 .gl-gal__grid { list-style: none; margin: clamp(24px, 3vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
 .gl-gal__tile { position: relative; display: block; width: 100%; padding: 7px; border: 1px solid rgba(255,255,255,.85); border-radius: 28px; background: rgba(255,255,255,.4); box-shadow: var(--lg-rim); cursor: pointer; font: inherit; color: var(--ink); text-align: left; transition: translate .4s var(--water-ease), transform .7s var(--water-spring), border-radius 1s, box-shadow .5s; }
@@ -3188,3 +3188,26 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
   }
   html body .gl-term button { min-height: 40px; }
 }
+
+/* ===================================================================== */
+/* Stability pass: no shimmer, no scroll-speed wobble, no hover flicker    */
+/* ===================================================================== */
+/* Big surfaces and the header use a steady blur. The refraction lens stays on small controls only. */
+html[data-lens] body .gl-pane, html[data-lens] body .gl-cp__tabs, html[data-lens] body .sk-nav, html[data-lens] body .gl-top,
+html[data-lens] body .sk-header .sk-nav {
+  -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(1.8) brightness(1.04);
+}
+/* Scroll speed no longer tilts or skews anything. */
+html body .gl-marquee { transform: none; }
+html body .gl-pane, html body .gl-cert, html body .gl-experience-item, html body .sk-fact { rotate: none; }
+/* Cards only get compositor hints while hovered. */
+html body .gl-pane, html body .gl-cert, html body .sk-fact, html body .gl-experience-item, html body .gl-term, html body .sk-panel { will-change: auto; }
+html body .gl-pane:hover, html body .gl-cert:hover, html body .sk-fact:hover, html body .gl-experience-item:hover, html body .gl-term:hover, html body .sk-panel:hover { will-change: transform; }
+/* Hover that moves the element out from under the pointer flickers at its edges, so these change shape, not position. */
+html body .gl-glance__tile:hover, html body .gl-gal__tile:hover, html body .sk-contact__row:hover { transform: none; }
+html body .gl-pj__chip:hover:not([data-active="true"]) { translate: none; }
+html body .gl-glance__tile, html body .gl-gal__tile, html body .sk-contact__row { transition-property: box-shadow, border-radius, background; transition-duration: .5s, .9s, .4s; }
+html body .gl-glance__tile:hover, html body .gl-gal__tile:hover { box-shadow: var(--lg-rim), 0 30px 50px -22px rgba(47,109,246,.5); }
+html body .gl-btn:hover, html body .gl-cp__chips li:hover, html body .gl-pj__tags li:hover, html body .gl-cp__badges a:hover, html body .gl-oss__wall a:hover { transform: none; }
+html body .gl-btn:active { transform: scale(.96); }

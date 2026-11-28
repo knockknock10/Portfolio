@@ -42,17 +42,22 @@ export function Motion() {
     const pull = () => {
       pullRaf = 0
       const next: HTMLElement[] = []
-      document.querySelectorAll<HTMLElement>(".gl-btn, .gl-magnet, .sk-contact__row").forEach((b) => {
+      document.querySelectorAll<HTMLElement>(".gl-btn, .gl-magnet").forEach((b) => {
         const r = b.getBoundingClientRect()
         if (r.bottom < -200 || r.top > window.innerHeight + 200) return
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2
+        // Measure from the resting position (current pull removed) so the pull cannot feed back into itself.
+        const cs = getComputedStyle(b).translate
+        const parts = cs && cs !== "none" ? cs.split(" ").map((v) => parseFloat(v) || 0) : [0, 0]
+        const off = [parts[0] ?? 0, parts[1] ?? 0]
+        const cx = r.left + r.width / 2 - off[0], cy = r.top + r.height / 2 - off[1]
         const dx = mx - cx, dy = my - cy
         const reach = Math.max(r.width, r.height) * 0.5 + 110
         const dist = Math.hypot(dx, dy)
         if (dist < reach) {
           const k = (1 - dist / reach) ** 1.2
-          const big = r.width > 360 ? 0.08 : 0.32
-          b.style.translate = `${(dx * big * k).toFixed(1)}px ${(dy * big * k).toFixed(1)}px`
+          const big = 0.22
+          const tx = Math.max(-12, Math.min(12, dx * big * k)), ty = Math.max(-10, Math.min(10, dy * big * k))
+          b.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`
           next.push(b)
         } else if (b.style.translate) {
           b.style.translate = ""
@@ -70,8 +75,9 @@ export function Motion() {
       tilted = card
       if (card && card.getBoundingClientRect().width < 1000) {
         const r = card.getBoundingClientRect()
-        card.style.setProperty("--trx", `${((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2)}deg`)
-        card.style.setProperty("--try", `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2)}deg`)
+        const nx = Math.min(0.92, Math.max(0.08, (e.clientX - r.left) / r.width)), ny = Math.min(0.92, Math.max(0.08, (e.clientY - r.top) / r.height))
+        card.style.setProperty("--trx", `${((0.5 - ny) * 4).toFixed(2)}deg`)
+        card.style.setProperty("--try", `${((nx - 0.5) * 5).toFixed(2)}deg`)
       }
       if (!pullRaf) pullRaf = requestAnimationFrame(pull)
     }

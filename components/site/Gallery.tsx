@@ -21,16 +21,31 @@ export function Gallery({ photos }: { photos: Photo[] }) {
     if (window.matchMedia("(max-width: 760px)").matches || !window.matchMedia("(hover: hover)").matches) setView("grid")
   }, [])
 
+  // The pointer sets a target; a short loop eases the stage toward it, so cards drift instead of jumping
+  // and a quick sweep of the mouse cannot make them jitter under the cursor.
+  const target = useRef({ x: 0, y: 0 })
+  const cur = useRef({ x: 0, y: 0 })
+  const raf = useRef(0)
+  const ease = useCallback(() => {
+    const el = stage.current
+    if (!el) { raf.current = 0; return }
+    cur.current.x += (target.current.x - cur.current.x) * 0.07
+    cur.current.y += (target.current.y - cur.current.y) * 0.07
+    el.style.setProperty("--mx", cur.current.x.toFixed(4))
+    el.style.setProperty("--my", cur.current.y.toFixed(4))
+    const still = Math.abs(target.current.x - cur.current.x) < 0.002 && Math.abs(target.current.y - cur.current.y) < 0.002
+    raf.current = still ? 0 : requestAnimationFrame(ease)
+  }, [])
+  const kick = () => { if (!raf.current) raf.current = requestAnimationFrame(ease) }
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return
     const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - 0.5) * 2))
-    e.currentTarget.style.setProperty("--my", String(((e.clientY - r.top) / r.height - 0.5) * 2))
+    target.current.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2))
+    target.current.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2))
+    kick()
   }
-  const onLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.style.setProperty("--mx", "0")
-    e.currentTarget.style.setProperty("--my", "0")
-  }
+  const onLeave = () => { target.current.x = 0; target.current.y = 0; kick() }
 
   const show = (i: number, el?: HTMLElement) => { if (el) opener.current = el; setOpen(i) }
   const close = useCallback(() => { setOpen(null); opener.current?.focus() }, [])
