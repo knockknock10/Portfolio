@@ -3177,5 +3177,14 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
 .gl-gal__nav { position: absolute; top: 50%; translate: 0 -50%; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; font-size: 20px; }
 .gl-gal__nav--prev { left: 18px; } .gl-gal__nav--next { right: 18px; }
 
-@media (max-width: 760px) { .gl-gal__nav { top: auto; bottom: 22px; translate: none; } }
+@media (max-width: 760px) { .gl-gal__nav { top: auto; bottom: 22px; translate: none; } .gl-gal__view img { max-height: 70vh; } }
 @media (prefers-reduced-motion: reduce) { .gl-gal__card { animation: none; transition: none; } .gl-gal__view { animation: none; } }
+
+/* Touch targets: small text links and chips get a 44px hit area without changing how they look. */
+@media (pointer: coarse) {
+  html body .sk-hero__links a, html body .sk-hero__focus-preview a, html body .sk-text-link, html body .gl-oss__all { position: relative; }
+  html body .sk-hero__links a::before, html body .sk-hero__focus-preview a::before, html body .sk-text-link::before, html body .gl-oss__all::before {
+    content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%);
+  }
+  html body .gl-term button { min-height: 40px; }
+}

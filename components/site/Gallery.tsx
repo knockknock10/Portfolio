@@ -15,6 +15,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   const stage = useRef<HTMLDivElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
+  const touchX = useRef<number | null>(null)
 
   useEffect(() => {
     if (window.matchMedia("(max-width: 760px)").matches || !window.matchMedia("(hover: hover)").matches) setView("grid")
@@ -121,7 +122,9 @@ export function Gallery({ photos }: { photos: Photo[] }) {
       </div>
 
       {open !== null ? (
-        <div className="gl-gal__view" role="dialog" aria-modal="true" aria-label={photos[open].caption} data-lenis-prevent onClick={close}>
+        <div className="gl-gal__view" role="dialog" aria-modal="true" aria-label={photos[open].caption} data-lenis-prevent onClick={close}
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+          onTouchEnd={(e) => { const x0 = touchX.current; touchX.current = null; if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1) }}>
           <figure onClick={(e) => e.stopPropagation()}>
             <img src={photos[open].src} alt={photos[open].caption} />
             <figcaption>{photos[open].caption} <em>{open + 1} / {photos.length}</em></figcaption>
