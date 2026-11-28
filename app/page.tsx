@@ -45,6 +45,8 @@ import { getResearchData } from "@/lib/research"
 import { getInternshipsData } from "@/lib/internships"
 import { getUpstream } from "@/lib/upstream.server"
 import { publicUrl } from "@/lib/public-url"
+import { getGallery } from "@/lib/gallery"
+import { Gallery } from "@/components/site/Gallery"
 
 const links: NavLink[] = [
   { id: "work", label: "Work" },
@@ -55,6 +57,7 @@ const links: NavLink[] = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "certificates", label: "Certificates" },
+  { id: "gallery", label: "Moments" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ]
@@ -122,7 +125,8 @@ export default async function HomePage() {
   )
 
   // Do not show navigation for a section that has no certificate entries.
-  const navLinks = links.filter((link) => link.id !== "certificates" || certificates.length > 0)
+  const photos = getGallery()
+  const navLinks = links.filter((link) => (link.id !== "certificates" || certificates.length > 0) && (link.id !== "gallery" || photos.length > 0))
 
   const name = content.identity.professionalName ?? content.identity.fullName ?? "Sanjeev Kumar"
   const email = content.contact.email
@@ -215,6 +219,7 @@ export default async function HomePage() {
         {/* Practice moved to CodingProfiles:
           <Practice stats={signals.leetcode} snapshotDate={signals.snapshotDate} /> */}
         <Certificates items={certificates} profileUrl={credly.profile} syncedAt={credly.syncedAt} />
+        <Gallery photos={photos} />
         <About location={content.contact.location} />
         <Contact email={email} location={content.contact.location} links={contactLinks} />
       </main>
