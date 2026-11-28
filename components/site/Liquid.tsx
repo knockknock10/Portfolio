@@ -40,7 +40,8 @@ export function Liquid() {
       flowRaf = requestAnimationFrame(flow)
     }
     const onScroll = () => { if (!flowRaf && chromium && !reduce) flowRaf = requestAnimationFrame(flow) }
-    window.addEventListener("scroll", onScroll, { passive: true })
+    // Scroll-driven refraction flow is switched off: it made glass shimmer while scrolling. Code kept for reference.
+    // window.addEventListener("scroll", onScroll, { passive: true })
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     if (reduce) return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(flowRaf) }
 
