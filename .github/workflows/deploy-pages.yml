@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the gallery orders photos by when they were added
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
