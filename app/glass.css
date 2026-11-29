@@ -3255,3 +3255,7 @@ html body .sk-hero__explorer-head span, html body .gl-localtime span, html body 
 html body .gl-pj__chip .gl-pj__no, html body .gl-pj__state { color: var(--ink-3); }
 html body .sk-hero__explorer-head > span, html body .sk-hero__focus-chip:not([data-active="true"]) > span { color: var(--ink-3); opacity: 1; }
 html body .sk-hero__focus-chip:not([data-active="true"]) { opacity: 1; }
+
+/* Research: plain-words summary above the abstract */
+html body .gl-rs__plain { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; font-size: 1rem; line-height: 1.55; color: var(--ink); background: rgba(255,255,255,.62); box-shadow: var(--lg-rim, inset 0 0 0 1px rgba(255,255,255,.8)); }
+html body .gl-rs__plain b { font-weight: 650; }
