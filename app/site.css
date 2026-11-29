@@ -239,7 +239,7 @@ ol {
   background: var(--accent);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1180px) {
   .sk-nav {
     display: flex;
   }
