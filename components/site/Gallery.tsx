@@ -65,22 +65,14 @@ export function Gallery({ photos }: { photos: Photo[] }) {
 
   if (photos.length === 0) return null
 
-  // Arc layout: rows of up to 7 photos, each row a wider, lower, smaller arc than the one before.
-  const PER = 7
-  const rows = Math.ceil(photos.length / PER)
-  const placed = photos.map((p, i) => {
-    const row = Math.floor(i / PER)
-    const inRow = Math.min(PER, photos.length - row * PER)
-    const k = i % PER
-    const t = inRow === 1 ? 0.5 : k / (inRow - 1)
-    const ang = (-62 + t * 124) * (Math.PI / 180)
-    const reach = 40 - row * 3
-    const x = 50 + Math.sin(ang) * reach
-    const y = 34 + row * 28 - Math.cos(ang) * 20 + 20
-    const depth = Math.max(0.25, 1 - row * 0.28)
-    return { p, i, x, y, depth, rot: (t - 0.5) * 16, size: 150 + depth * 80 }
+  // The wall: up to three rows, photos dealt out round-robin so every row mixes. Each row slides slowly (opposite
+  // ways), is repeated until it is wider than the screen, and its first half is repeated exactly so the loop never jumps.
+  const rowCount = photos.length >= 12 ? 3 : photos.length >= 5 ? 2 : 1
+  const rows = Array.from({ length: rowCount }, (_, r) => photos.map((p, i) => ({ p, i })).filter(({ i }) => i % rowCount === r))
+  const halves = rows.map((items) => {
+    const reps = Math.max(1, Math.ceil(9 / items.length))
+    return Array.from({ length: reps }, () => items).flat()
   })
-  const stageH = 200 + rows * 260
 
   return (
     <section className="gl-gal" id="gallery" aria-labelledby="gallery-title">
@@ -92,7 +84,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
               <h2 className="sk-h2" id="gallery-title">Outside the code</h2>
             </div>
             <div className="gl-gal__tools">
-              <p className="sk-lede">Friends, campus, trips and things I like. Move your cursor through them, or click one to look closer.</p>
+              <p className="sk-lede">Friends, campus, trips and things I like. The wall drifts on its own and leans toward your cursor. Click any photo to look closer.</p>
               <div className="gl-gal__switch" role="group" aria-label="Gallery layout">
                 {(["arc", "grid"] as const).map((v) => (
                   <button key={v} type="button" className="gl-gal__sw gl-magnet" aria-pressed={view === v} onClick={() => setView(v)}>
@@ -105,29 +97,40 @@ export function Gallery({ photos }: { photos: Photo[] }) {
         </Reveal>
 
         {view === "arc" ? (
-          <div className="gl-gal__stage" ref={stage} style={{ height: stageH }} onPointerMove={onMove} onPointerLeave={onLeave}>
-            {placed.map(({ p, i, x, y, depth, rot, size }) => (
-              <button
-                key={p.src}
-                type="button"
-                className="gl-gal__card"
-                aria-label={`Open photo: ${p.caption}`}
-                onClick={(e) => show(i, e.currentTarget)}
-                style={{ ["--x" as string]: `${x}%`, ["--y" as string]: `${y}%`, ["--d" as string]: depth, ["--r" as string]: `${rot}deg`, width: size, zIndex: Math.round(depth * 10), ["--fd" as string]: `${5 + (i % 5)}s`, ["--fo" as string]: `${-(i * 0.9)}s` } as CSSProperties}
-              >
-                <span className="gl-gal__frame">
-                  <img src={p.src} alt={p.caption} loading="lazy" decoding="async" draggable={false} />
-                </span>
-                <span className="gl-gal__cap">{p.caption}</span>
-              </button>
-            ))}
+          <div className="gl-gal__stage" ref={stage} onPointerMove={onMove} onPointerLeave={onLeave}>
+            <div className="gl-gal__wall">
+              {halves.map((half, r) => (
+                <div className="gl-gal__row" key={r} data-dir={r % 2 ? "back" : "fwd"} style={{ ["--n" as string]: half.length, ["--r" as string]: r } as CSSProperties}>
+                  <div className="gl-gal__track">
+                    {[0, 1].map((copy) =>
+                      half.map(({ p, i }, k) => (
+                        <button
+                          key={`${copy}-${k}`}
+                          type="button"
+                          className="gl-gal__card"
+                          aria-label={`Open photo: ${p.caption}`}
+                          aria-hidden={copy === 1 ? true : undefined}
+                          tabIndex={copy === 1 ? -1 : undefined}
+                          onClick={(e) => show(i, e.currentTarget)}
+                        >
+                          <span className="gl-gal__frame">
+                            <img src={p.thumb} alt={copy === 1 ? "" : p.caption} loading="lazy" decoding="async" draggable={false} />
+                          </span>
+                          <span className="gl-gal__cap">{p.caption}</span>
+                        </button>
+                      )),
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <ul className="gl-gal__grid">
             {photos.map((p, i) => (
               <li key={p.src}>
                 <button type="button" className="gl-gal__tile gl-magnet" aria-label={`Open photo: ${p.caption}`} onClick={(e) => show(i, e.currentTarget)}>
-                  <img src={p.src} alt={p.caption} loading="lazy" decoding="async" />
+                  <img src={p.thumb} alt={p.caption} loading="lazy" decoding="async" />
                   <span>{p.caption}</span>
                 </button>
               </li>

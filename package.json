@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/gallery-images.mjs && next build && node scripts/gallery-prune.mjs",
     "start": "next start",
     "lint": "eslint app components lib next.config.ts --ext .js,.jsx,.ts,.tsx",
     "format": "prettier --check .",
-    "build:pages": "GITHUB_PAGES=true next build"
+    "build:pages": "node scripts/gallery-images.mjs && GITHUB_PAGES=true next build && node scripts/gallery-prune.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.2.8",

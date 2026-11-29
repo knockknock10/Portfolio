@@ -3,9 +3,15 @@ import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { publicUrl } from "@/lib/public-url"
 
-export type Photo = { src: string; caption: string }
+export type Photo = { src: string; thumb: string; caption: string }
 
 const EXT = /\.(jpe?g|png|webp|avif|gif)$/i
+
+// Prefer the small web copy made at build time; fall back to the original when it does not exist yet.
+const variant = (f: string, label: "thumb" | "full") =>
+  fs.existsSync(path.join(process.cwd(), "public", "gallery-opt", `${f}.${label}.webp`))
+    ? publicUrl(`/gallery-opt/${encodeURIComponent(f)}.${label}.webp`)
+    : publicUrl(`/gallery/${encodeURIComponent(f)}`)
 
 const nameToCaption = (f: string) =>
   f
@@ -48,7 +54,8 @@ export function getGallery(): Photo[] {
   return files
     .sort((a, b) => (stamp.get(b)! - stamp.get(a)!) || b.localeCompare(a, undefined, { numeric: true }))
     .map((f) => ({
-      src: publicUrl(`/gallery/${encodeURIComponent(f)}`),
+      src: variant(f, "full"),
+      thumb: variant(f, "thumb"),
       caption: captions[f] ?? (nameToCaption(f) || "Photo"),
     }))
 }
