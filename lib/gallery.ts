@@ -13,13 +13,19 @@ const variant = (f: string, label: "thumb" | "full") =>
     ? publicUrl(`/gallery-opt/${encodeURIComponent(f)}.${label}.webp`)
     : publicUrl(`/gallery/${encodeURIComponent(f)}`)
 
-const nameToCaption = (f: string) =>
-  f
+// Camera and chat-app file names, throwaway words and one-to-three letter names make poor captions.
+const JUNK = /^(img|image|dsc|pxl|photo|whatsapp|screenshot|idk|hehe|th|lea|fare)\b/i
+
+const nameToCaption = (f: string) => {
+  const c = f
     .replace(EXT, "")
     .replace(/^[\d\-_.\s]+/, "")
-    .replace(/[-_]+/g, " ")
+    .replace(/[-_.]+/g, " ")
     .trim()
-    .replace(/^./, (c) => c.toUpperCase())
+    .replace(/^./, (x) => x.toUpperCase())
+  // Previous behaviour kept for named files; junk names fall back to a plain label.
+  return JUNK.test(c) || c.length < 3 ? "" : c
+}
 
 // When a photo was added to the repo, so the newest upload comes first without any renaming.
 // Falls back to 0 when git history is not available (the file name then decides the order).
