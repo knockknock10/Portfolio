@@ -3242,3 +3242,7 @@ html body .gl-gal__stage { margin-inline: calc(50% - 50vw); width: 100vw; max-wi
 
 /* Brand name sits on its own glass pill so page text never runs through it. */
 html body .sk-mark { padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: var(--lg-rim); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+
+/* Section labels are plain words: the running numbers only counted some sections, so they disagreed with the side rail. */
+html body main > .sk-section .sk-eyebrow::before { content: none; }
+html body .sk-dark .sk-contact__rows, html body main .sk-contact__rows { padding: 0; border: 0; border-radius: 0; background: none; }
