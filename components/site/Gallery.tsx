@@ -114,7 +114,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                           onClick={(e) => show(i, e.currentTarget)}
                         >
                           <span className="gl-gal__frame">
-                            <img src={p.thumb} alt={copy === 1 ? "" : p.caption} loading="lazy" decoding="async" draggable={false} />
+                            <img src={p.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
                           </span>
                           <span className="gl-gal__cap">{p.caption}</span>
                         </button>
@@ -130,7 +130,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             {photos.map((p, i) => (
               <li key={p.src}>
                 <button type="button" className="gl-gal__tile gl-magnet" aria-label={`Open photo: ${p.caption}`} onClick={(e) => show(i, e.currentTarget)}>
-                  <img src={p.thumb} alt={p.caption} loading="lazy" decoding="async" />
+                  <img src={p.thumb} alt="" loading="lazy" decoding="async" />
                   <span>{p.caption}</span>
                 </button>
               </li>

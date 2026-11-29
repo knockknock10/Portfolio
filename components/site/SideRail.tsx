@@ -34,7 +34,7 @@ export function SideRail({ sections }: { sections: Item[] }) {
   }
 
   return (
-    <nav className="gl-rail" aria-label="Sections">
+    <nav className="gl-rail" aria-label="Jump to section">
       <ol>
         {sections.map((section, index) => (
           <li key={section.id}>
