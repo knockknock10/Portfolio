@@ -3,17 +3,29 @@ import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { publicUrl } from "@/lib/public-url"
 
-export type Photo = { src: string; caption: string }
+export type Photo = { src: string; thumb: string; caption: string }
 
 const EXT = /\.(jpe?g|png|webp|avif|gif)$/i
 
-const nameToCaption = (f: string) =>
-  f
+// Prefer the small web copy made at build time; fall back to the original when it does not exist yet.
+const variant = (f: string, label: "thumb" | "full") =>
+  fs.existsSync(path.join(process.cwd(), "public", "gallery-opt", `${f}.${label}.webp`))
+    ? publicUrl(`/gallery-opt/${encodeURIComponent(f)}.${label}.webp`)
+    : publicUrl(`/gallery/${encodeURIComponent(f)}`)
+
+// Camera and chat-app file names, throwaway words and one-to-three letter names make poor captions.
+const JUNK = /^(img|image|dsc|pxl|photo|whatsapp|screenshot|idk|hehe|th|lea|fare)\b/i
+
+const nameToCaption = (f: string) => {
+  const c = f
     .replace(EXT, "")
     .replace(/^[\d\-_.\s]+/, "")
-    .replace(/[-_]+/g, " ")
+    .replace(/[-_.]+/g, " ")
     .trim()
-    .replace(/^./, (c) => c.toUpperCase())
+    .replace(/^./, (x) => x.toUpperCase())
+  // Previous behaviour kept for named files; junk names fall back to a plain label.
+  return JUNK.test(c) || c.length < 3 ? "" : c
+}
 
 // When a photo was added to the repo, so the newest upload comes first without any renaming.
 // Falls back to 0 when git history is not available (the file name then decides the order).
@@ -48,7 +60,8 @@ export function getGallery(): Photo[] {
   return files
     .sort((a, b) => (stamp.get(b)! - stamp.get(a)!) || b.localeCompare(a, undefined, { numeric: true }))
     .map((f) => ({
-      src: publicUrl(`/gallery/${encodeURIComponent(f)}`),
+      src: variant(f, "full"),
+      thumb: variant(f, "thumb"),
       caption: captions[f] ?? (nameToCaption(f) || "Photo"),
     }))
 }

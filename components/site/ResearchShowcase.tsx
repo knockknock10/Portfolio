@@ -63,6 +63,8 @@ export function ResearchShowcase({ paper }: { paper: ResearchItem | null; other:
                   <div><dt>target SNRs tested</dt><dd><CountUp value={6} /></dd></div>
                 </dl>
               ) : null}
+              {/* Plain-words summary for non-specialist readers; the full abstract follows. */}
+              <p className="gl-rs__plain"><b>In plain words:</b> I tested where to hide a signal inside a speech recording so that it changes what a speech-recognition system hears as little as possible. A simple sound-based rule did better than a more complex combined one in most of the tests.</p>
               {isText(paper.abstract) ? <p className="gl-rs__abstract">{paper.abstract}</p> : null}
               <ul className="gl-rs__tags">{(paper.tags ?? []).slice(0, 6).map((t) => <li key={t}>{t}</li>)}</ul>
               <div className="gl-rs__actions">

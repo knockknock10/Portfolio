@@ -3144,23 +3144,21 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
 .gl-gal__sw { border: 0; background: transparent; padding: 9px 20px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: background .4s var(--water-ease), color .3s, box-shadow .4s; }
 .gl-gal__sw[aria-pressed="true"] { background: rgba(255,255,255,.95); color: var(--ink); box-shadow: var(--lg-rim); }
 
-.gl-gal__stage { --mx: 0; --my: 0; position: relative; margin-top: clamp(24px, 3vw, 48px); perspective: 1400px; }
-.gl-gal__card {
-  position: absolute; left: var(--x); top: var(--y); padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); text-align: left;
-  translate: calc(-50% + var(--mx) * var(--d) * -20px) calc(-50% + var(--my) * var(--d) * -12px);
-  rotate: var(--r);
-  transition: scale .6s var(--water-spring), rotate .6s var(--water-ease);
-  animation: gl-gal-float var(--fd) ease-in-out var(--fo) infinite alternate;
-}
-.gl-gal__frame { display: block; padding: 7px; border-radius: 26px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.85); box-shadow: var(--lg-rim), 0 30px 50px -26px rgba(29,29,31,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-radius 1s var(--water-ease), box-shadow .5s; }
-.gl-gal__frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; background: rgba(255,255,255,.6); }
-.gl-gal__cap { display: block; margin-top: 10px; padding: 0 6px; font-size: 13px; color: var(--ink-2); opacity: 0; transform: translateY(-4px); transition: opacity .4s, transform .5s var(--water-ease); }
-.gl-gal__card:hover, .gl-gal__card:focus-visible { scale: 1.14; rotate: 0deg; z-index: 30 !important; animation-play-state: paused; }
-.gl-gal__card:hover .gl-gal__frame { border-radius: 36px 22px 32px 24px; box-shadow: var(--lg-rim), 0 50px 70px -26px rgba(47,109,246,.45); }
+.gl-gal__stage { --mx: 0; --my: 0; position: relative; margin: clamp(20px, 2.4vw, 36px) calc(var(--gutter) * -1) 0; padding: 30px 0 40px; overflow: hidden; perspective: 1500px; }
+.gl-gal__wall { display: grid; gap: 22px; transform: rotateX(calc(var(--my) * -3deg)) rotateY(calc(var(--mx) * 4deg)) rotateZ(-2deg) scale(1.04); transform-style: preserve-3d; }
+.gl-gal__row { overflow: visible; }
+.gl-gal__track { display: flex; gap: 22px; width: max-content; padding-left: 22px; animation: gl-gal-slide calc(var(--n) * 7s) linear infinite; }
+.gl-gal__row[data-dir="back"] .gl-gal__track { animation-direction: reverse; }
+.gl-gal__row:hover .gl-gal__track { animation-play-state: paused; }
+@keyframes gl-gal-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.gl-gal__card { position: relative; flex: 0 0 auto; width: clamp(150px, 15vw, 210px); padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); text-align: left; transition: scale .6s var(--water-spring); }
+.gl-gal__frame { display: block; padding: 6px; border-radius: 24px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.85); box-shadow: var(--lg-rim), 0 26px 40px -24px rgba(29,29,31,.4); transition: border-radius 1s var(--water-ease), box-shadow .5s; }
+.gl-gal__frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; background: rgba(255,255,255,.6); }
+.gl-gal__cap { position: absolute; left: 10px; right: 10px; bottom: 12px; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; color: var(--ink); background: rgba(255,255,255,.82); box-shadow: var(--lg-rim); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .5s var(--water-ease); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-gal__card:hover, .gl-gal__card:focus-visible { scale: 1.08; z-index: 5; }
+.gl-gal__card:hover .gl-gal__frame { border-radius: 34px 20px 30px 22px; box-shadow: var(--lg-rim), 0 44px 60px -24px rgba(47,109,246,.5); }
 .gl-gal__card:hover .gl-gal__cap, .gl-gal__card:focus-visible .gl-gal__cap { opacity: 1; transform: none; }
-.gl-gal__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 28px; }
-@keyframes gl-gal-float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
-
+.gl-gal__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 26px; }
 .gl-gal__grid { list-style: none; margin: clamp(24px, 3vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
 .gl-gal__tile { position: relative; display: block; width: 100%; padding: 7px; border: 1px solid rgba(255,255,255,.85); border-radius: 28px; background: rgba(255,255,255,.4); box-shadow: var(--lg-rim); cursor: pointer; font: inherit; color: var(--ink); text-align: left; transition: translate .4s var(--water-ease), transform .7s var(--water-spring), border-radius 1s, box-shadow .5s; }
 .gl-gal__tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; }
@@ -3178,7 +3176,7 @@ html body .gl-pj__stage, html body .gl-pj__list { box-shadow: var(--lg-rim), 0 4
 .gl-gal__nav--prev { left: 18px; } .gl-gal__nav--next { right: 18px; }
 
 @media (max-width: 760px) { .gl-gal__nav { top: auto; bottom: 22px; translate: none; } .gl-gal__view img { max-height: 70vh; } }
-@media (prefers-reduced-motion: reduce) { .gl-gal__card { animation: none; transition: none; } .gl-gal__view { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .gl-gal__track { animation: none; } .gl-gal__stage { overflow-x: auto; } .gl-gal__wall { transform: none; } .gl-gal__card { transition: none; } .gl-gal__view { animation: none; } }
 
 /* Touch targets: small text links and chips get a 44px hit area without changing how they look. */
 @media (pointer: coarse) {
@@ -3211,3 +3209,53 @@ html body .gl-glance__tile, html body .gl-gal__tile, html body .sk-contact__row 
 html body .gl-glance__tile:hover, html body .gl-gal__tile:hover { box-shadow: var(--lg-rim), 0 30px 50px -22px rgba(47,109,246,.5); }
 html body .gl-btn:hover, html body .gl-cp__chips li:hover, html body .gl-pj__tags li:hover, html body .gl-cp__badges a:hover, html body .gl-oss__wall a:hover { transform: none; }
 html body .gl-btn:active { transform: scale(.96); }
+
+
+/* ===================================================================== */
+/* Header fit and tighter vertical rhythm                                  */
+/* ===================================================================== */
+html body .sk-nav a, html body .sk-mark, html body .sk-resume-link { white-space: nowrap; }
+@media (min-width: 1180px) { html body .sk-nav a { padding: 9px 10px; font-size: .875rem; } html body .sk-nav { flex-shrink: 0; } }
+html body .sk-section { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+html body .gl-pj, html body .gl-gal { padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 88px); }
+html body .gl-glance { padding-top: clamp(28px, 4vw, 56px); }
+html body .sk-head { margin-bottom: clamp(20px, 3vw, 36px); }
+
+/* ===================================================================== */
+/* Polish: header, spacing                                                */
+/* ===================================================================== */
+/* Header: one line, a more solid glass so page text never shows through. */
+html body .sk-nav a, html body .sk-brand, html body .sk-brand * { white-space: nowrap; }
+html[data-lens] body .sk-nav, html body .sk-nav, html body .sk-brand, html body .sk-resume-link { -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+html body .sk-nav, html body .sk-brand { background: rgba(255,255,255,.66); }
+
+/* Section spacing: less empty air between blocks. */
+html body #research, html body #open-source, html body #github, html body #profiles { padding-top: clamp(56px, 6.5vw, 92px); padding-bottom: clamp(40px, 5vw, 72px); }
+html body #experience, html body #skills, html body #certificates, html body #about, html body #contact, html body .gl-pj, html body .gl-gal { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(48px, 6vw, 84px); }
+html body .gl-statement { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(56px, 7vw, 88px); }
+html body .gl-glance { padding-bottom: 0; }
+html body .gl-gal__stage { margin-top: clamp(8px, 1.5vw, 24px); }
+
+/* The photo wall runs edge to edge of the screen instead of stopping at the content column. */
+html body .gl-gal { overflow-x: clip; }
+html body .gl-gal__stage { margin-inline: calc(50% - 50vw); width: 100vw; max-width: 100vw; }
+
+/* Brand name sits on its own glass pill so page text never runs through it. */
+html body .sk-mark { padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: var(--lg-rim); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+
+/* Section labels are plain words: the running numbers only counted some sections, so they disagreed with the side rail. */
+html body main > .sk-section .sk-eyebrow::before { content: none; }
+html body .sk-dark .sk-contact__rows, html body main .sk-contact__rows { padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* Contrast: small accent and grey text darkened to meet 4.5:1 on the light background. */
+:root { --accent-text: #2159d8; --ink-3: #5f5f66; }
+html body .gl-pj__no, html body .gl-pj__kicker, html body .gl-pj__flow li span, html body .gl-pj__chip[data-active="true"] .gl-pj__no, html body .sk-hero__focus-chip span { color: var(--accent-text); }
+html body .gl-pj__note a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+html body .sk-hero__explorer-head span, html body .gl-localtime span, html body .gl-localtime small { color: var(--ink-3); }
+html body .gl-pj__chip .gl-pj__no, html body .gl-pj__state { color: var(--ink-3); }
+html body .sk-hero__explorer-head > span, html body .sk-hero__focus-chip:not([data-active="true"]) > span { color: var(--ink-3); opacity: 1; }
+html body .sk-hero__focus-chip:not([data-active="true"]) { opacity: 1; }
+
+/* Research: plain-words summary above the abstract */
+html body .gl-rs__plain { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; font-size: 1rem; line-height: 1.55; color: var(--ink); background: rgba(255,255,255,.62); box-shadow: var(--lg-rim, inset 0 0 0 1px rgba(255,255,255,.8)); }
+html body .gl-rs__plain b { font-weight: 650; }

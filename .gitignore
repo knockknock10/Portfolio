@@ -18,3 +18,6 @@ out/
 # Local browser captures and developer-specific MCP settings
 .playwright-mcp/
 .continue/mcpServers/
+
+# Generated gallery thumbnails (made by scripts/gallery-images.mjs at build time)
+public/gallery-opt/

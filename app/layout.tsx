@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     type: "website",
     title: brandName + " | Software engineer",
     description,
-    images: [{ url: publicUrl("/images/og.png"), width: 1200, height: 630, alt: brandName + ", software engineer" }],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: brandName + ", software engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: brandName + " | Software engineer",
     description,
-    images: [publicUrl("/images/og.png")],
+    images: ["/images/og.png"],
   },
   icons: { icon: publicUrl("/favicon.svg") },
 }
