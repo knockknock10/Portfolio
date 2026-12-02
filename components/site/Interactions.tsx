@@ -16,7 +16,10 @@ export function Interactions() {
     const updateProgress = () => {
       const max = root.scrollHeight - window.innerHeight
       const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0
-      root.style.setProperty("--progress", String(progress))
+      // Set on the header (the only element that reads it), not on <html>: a root change re-styles the whole page.
+      const bar = document.querySelector<HTMLElement>(".sk-header") ?? root
+      bar.style.setProperty("--progress", progress.toFixed(4))
+      // root.style.setProperty("--progress", String(progress))  // previous: invalidated every element on each scroll
     }
 
     updateProgress()

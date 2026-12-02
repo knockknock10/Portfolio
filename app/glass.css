@@ -3259,3 +3259,39 @@ html body .sk-hero__focus-chip:not([data-active="true"]) { opacity: 1; }
 /* Research: plain-words summary above the abstract */
 html body .gl-rs__plain { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; font-size: 1rem; line-height: 1.55; color: var(--ink); background: rgba(255,255,255,.62); box-shadow: var(--lg-rim, inset 0 0 0 1px rgba(255,255,255,.8)); }
 html body .gl-rs__plain b { font-weight: 650; }
+
+/* Scroll performance pass.
+   Live blur is costly, and it is repeated per element. Small items get a plain frosted fill instead;
+   the header, nav and large panes keep the real blur. */
+html body .sk-chip,
+html body .gl-cert,
+html body .gl-btn,
+html body .sk-btn,
+html body .sk-contact__row,
+html body .gl-glance__tile,
+html body .gl-oss__card,
+html body .sk-fact,
+html body .gl-rail__label,
+html body .sk-hero__focus-chip,
+html body .gl-experience-item,
+html body .gl-cp__tabs,
+html body .gl-certbar__chips,
+html body .gl-gal__switch,
+html body .gl-oss__wall a,
+html body .gl-cp__badges a {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body .sk-chip, html body .gl-cert, html body .gl-glance__tile, html body .gl-oss__card, html body .sk-fact,
+html body .gl-experience-item, html body .sk-contact__row { background-color: rgba(255,255,255,.78); }
+
+/* content-visibility on off-screen sections was tried and removed: estimated heights made nav jumps land off target. */
+/*
+html body #certificates, html body #open-source, html body #github, html body #profiles,
+html body #experience, html body #skills, html body #about, html body #contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+*/
+/* Hint only what actually moves. */
+html body .gl-gal__track { will-change: transform; }

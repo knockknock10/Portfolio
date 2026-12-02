@@ -99,7 +99,7 @@ export function Premium({ sections, email, resumeHref, github, linkedin }: Premi
 
   // Header hide/show, scroll parallax, pointer light.
   useEffect(() => {
-    const root = document.documentElement
+    // const root = document.documentElement  // only used by the switched-off --sy write below
     const header = document.querySelector<HTMLElement>(".sk-header")
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let lastY = window.scrollY
@@ -122,10 +122,12 @@ export function Premium({ sections, email, resumeHref, github, linkedin }: Premi
             travel += Math.abs(d)
           }
           const engaged = header.matches(":hover, :focus-within")
-          if (y < 160 || (dir < 0 && travel > 48) || engaged) header.removeAttribute("data-hidden")
-          else if (dir > 0 && travel > 140) header.setAttribute("data-hidden", "true")
+          const hidden = header.hasAttribute("data-hidden")
+          if (y < 160 || (dir < 0 && travel > 48) || engaged) { if (hidden) header.removeAttribute("data-hidden") }
+          else if (dir > 0 && travel > 140) { if (!hidden) header.setAttribute("data-hidden", "true") }
         }
-        if (!reduce) root.style.setProperty("--sy", String(Math.round(y * 0.08)))
+        // --sy on <html> re-styled the whole page on every scroll tick and only drifted background blobs, which are removed. Kept, off.
+        // if (!reduce) root.style.setProperty("--sy", String(Math.round(y * 0.08)))
         lastY = y
         ticking = false
       })
