@@ -114,7 +114,8 @@ export function Motion() {
       const dy = window.scrollY - lastY
       lastY = window.scrollY
       vel += (dy - vel) * 0.12
-      root.style.setProperty("--vel", Math.max(-40, Math.min(40, vel)).toFixed(2))
+      // --vel on <html> re-styled the entire page every frame and only fed a tilt that made glass shimmer. Kept, switched off.
+      // root.style.setProperty("--vel", Math.max(-40, Math.min(40, vel)).toFixed(2))
 
       const vh = window.innerHeight
       for (const h of heads) {
