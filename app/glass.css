@@ -3262,7 +3262,7 @@ html body .gl-rs__plain b { font-weight: 650; }
 
 /* Scroll performance pass.
    Live blur is costly, and it is repeated per element. Small items get a plain frosted fill instead;
-   the header, nav and large panes keep the real blur. Off-screen sections are not painted until near. */
+   the header, nav and large panes keep the real blur. */
 html body .sk-chip,
 html body .gl-cert,
 html body .gl-btn,
