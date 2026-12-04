@@ -60,12 +60,17 @@ export function ProjectShowcase({ repoCount: builtRepoCount }: { repoCount: numb
     const py = (e.clientY - r.top) / r.height
     el.style.setProperty("--rx", `${((0.5 - py) * 5).toFixed(2)}deg`)
     el.style.setProperty("--ry", `${((px - 0.5) * 7).toFixed(2)}deg`)
+    // Unitless pointer position (-0.5 to 0.5) so the layers inside can sit at different depths.
+    el.style.setProperty("--nx", (px - 0.5).toFixed(3))
+    el.style.setProperty("--ny", (py - 0.5).toFixed(3))
     el.style.setProperty("--lx", `${(px * 100).toFixed(1)}%`)
     el.style.setProperty("--ly", `${(py * 100).toFixed(1)}%`)
   }
   const onLeave = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.style.setProperty("--rx", "0deg")
     e.currentTarget.style.setProperty("--ry", "0deg")
+    e.currentTarget.style.setProperty("--nx", "0")
+    e.currentTarget.style.setProperty("--ny", "0")
   }
 
   const p = projects[active]
