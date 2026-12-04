@@ -3356,3 +3356,13 @@ html body .sk-contact__row, html body .sk-contact__row:hover { padding: 26px 28p
 }
 /* Hold the dot reveal until the opening screen has gone, so it is actually seen. */
 html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !important; }
+
+/* Project stage depth: the visual, the text and the stage shadow sit at different distances and shift against each
+   other as the pointer moves, so the stage reads as layers in space. The stage itself keeps its own gentle tilt. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html body .gl-pj__vis { translate: calc(var(--nx, 0) * -22px) calc(var(--ny, 0) * -16px); transition: translate .7s var(--water-ease); }
+  html body .gl-pj__body { translate: calc(var(--nx, 0) * 14px) calc(var(--ny, 0) * 10px); transition: translate .7s var(--water-ease); }
+  html body .gl-pj__flow li:nth-child(odd) { translate: calc(var(--nx, 0) * -8px) 0; }
+  html body .gl-pj__flow li:nth-child(even) { translate: calc(var(--nx, 0) * 8px) 0; }
+  html body .gl-pj__flow li { transition: translate .7s var(--water-ease); }
+}
