@@ -3327,3 +3327,32 @@ html body .sk-hero__focus-chip[data-active="true"] svg { color: var(--accent-tex
 }
 /* An older rule (site.css) changed padding-left on hover, which shifted the text and re-laid the card out on every move. */
 html body .sk-contact__row, html body .sk-contact__row:hover { padding: 26px 28px !important; transition-property: translate, box-shadow; }
+
+/* ===================================================================== */
+/* Depth: walkthrough zoom on reveal, dot-matrix portrait                  */
+/* ===================================================================== */
+@keyframes gl-depth {
+  0%   { opacity: 0; transform: perspective(1100px) translate3d(0, 34px, -150px) rotateX(9deg); filter: blur(8px); }
+  55%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0); filter: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body .sk-reveal[data-visible="true"] { animation: gl-depth 1.05s var(--water-ease) both; animation-delay: var(--reveal-delay, 0s); transform-origin: 50% 100%; }
+}
+
+/* Dot-matrix reveal: the portrait comes through a grid of dots that swell until they join up.
+   The mask is a hard-edged dot grid (no visible gradient); --dot is animated with a registered property. */
+@property --dot { syntax: "<length>"; inherits: false; initial-value: 13px; }
+@keyframes gl-dots { from { --dot: 0px; } to { --dot: 13px; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: radial-gradient(#000, #000)) or (-webkit-mask-image: radial-gradient(#000, #000)) {
+    html body .sk-portrait__photo img {
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
+      mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
+      -webkit-mask-size: 16px 16px; mask-size: 16px 16px;
+      animation: gl-dots 1.9s cubic-bezier(.45,.05,.3,1) .2s both;
+    }
+  }
+}
+/* Hold the dot reveal until the opening screen has gone, so it is actually seen. */
+html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !important; }

@@ -17,6 +17,7 @@ import { Marquee } from "@/components/site/Marquee"
 import { Glance } from "@/components/site/Glance"
 import { Kinetic } from "@/components/site/Kinetic"
 import { Motion } from "@/components/site/Motion"
+import { Scramble } from "@/components/site/Scramble"
 // import { ProjectScroll } from "@/components/site/ProjectScroll" // pinned scroll version, replaced
 import { ProjectShowcase } from "@/components/site/ProjectShowcase"
 import { Terminal } from "@/components/site/Terminal"
@@ -162,6 +163,7 @@ export default async function HomePage() {
       <Interactions />
       <Kinetic />
       <Motion />
+      <Scramble />
       <Liquid />
       <SideRail sections={links} />
       <LetterField />
