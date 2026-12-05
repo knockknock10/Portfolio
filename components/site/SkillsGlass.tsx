@@ -160,7 +160,7 @@ export function SkillsGlass({ children }: { children?: ReactNode }) {
               <div className="gl-skill-detail" aria-live="polite">
                 <span className="gl-skill-detail__mark"><SkillLogo name={selected.name} /></span>
                 <div>
-                  <small>{selected.category}{selected.learning ? " · Learning" : " · Listed skill"}</small>
+                  <small>{selected.category}{selected.learning ? " · Learning" : " · Skill"}</small>
                   <strong>{selected.name}</strong>
                   <p>{selected.learning
                     ? "Currently learning and building familiarity with this technology."

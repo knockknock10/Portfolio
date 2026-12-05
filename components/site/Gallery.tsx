@@ -117,7 +117,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                           <span className="gl-gal__frame">
                             <img src={p.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
                           </span>
-                          <span className="gl-gal__cap">{p.caption}</span>
+                          {p.caption && p.caption !== "Photo" ? <span className="gl-gal__cap">{p.caption}</span> : null}
                         </button>
                       )),
                     )}

@@ -17,7 +17,7 @@ import { Marquee } from "@/components/site/Marquee"
 import { Glance } from "@/components/site/Glance"
 import { Kinetic } from "@/components/site/Kinetic"
 import { Motion } from "@/components/site/Motion"
-import { Scramble } from "@/components/site/Scramble"
+// import { Scramble } from "@/components/site/Scramble"  // heading letter-scramble switched off: it flashed random letters at readers
 import { Headed } from "@/components/site/Headed"
 // import { ProjectScroll } from "@/components/site/ProjectScroll" // pinned scroll version, replaced
 import { ProjectShowcase } from "@/components/site/ProjectShowcase"
@@ -164,7 +164,7 @@ export default async function HomePage() {
       <Interactions />
       <Kinetic />
       <Motion />
-      <Scramble />
+      {/* <Scramble /> */}
       <Liquid />
       <SideRail sections={links} />
       <LetterField />

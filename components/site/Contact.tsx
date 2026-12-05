@@ -1,4 +1,4 @@
-import { LocalTime } from "./LocalTime"
+// import { LocalTime } from "./LocalTime"  // the clocks now live in the "Where I'm headed" section
 import { ArrowUpRight } from "./icons"
 import { Reveal } from "./Reveal"
 import { Wave } from "./Wave"
@@ -51,7 +51,7 @@ export function Contact({ email, location, links }: ContactProps) {
             ))}
           </div>
           {location ? <p className="sk-contact__where">Based in {location}.</p> : null}
-          <LocalTime />
+          {/* <LocalTime /> */}
         </Reveal>
       </div>
     </section>
