@@ -3438,3 +3438,11 @@ html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !
   html body .gl-certs > li::before { opacity: 0; transition: opacity .35s ease; }
   html body .gl-certs > li:hover::before, html body .gl-certs > li:focus-within::before { opacity: 1; transition-delay: .15s; }
 }
+
+/* Audit fixes: small-text contrast and the phone gallery. */
+html body #contact .sk-eyebrow { color: #b4472b; }
+html body .gl-localtime span, html body .gl-localtime small { opacity: 1; color: #46474d !important; }
+html body .gl-oss__meta b { color: #17653d; }
+@media (max-width: 760px) {
+  html body .gl-gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
