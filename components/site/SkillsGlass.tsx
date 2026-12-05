@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react"
 import { Reveal } from "./Reveal"
+import { projects } from "./Work"
 
 const skillLogos: Record<string, { slug: string; color: string }> = {
   Go:{slug:"go",color:"00ADD8"}, Java:{slug:"openjdk",color:"E76F00"}, "C++":{slug:"cplusplus",color:"00599C"}, C:{slug:"c",color:"A8B9CC"},
@@ -73,6 +74,8 @@ export function SkillsGlass({ children }: { children?: ReactNode }) {
   }, [query])
 
   const choose = (skill: SelectedSkill) => setSelected(skill)
+  // Projects whose own tag list names the selected technology (taken from the Work data, nothing added by hand).
+  const usedIn = selected ? projects.filter((p) => p.tags.some((t) => t.toLowerCase() === selected.name.toLowerCase())).map((p) => p.title) : []
 
   return (
     <section className="sk-section sk-section--follow" id="skills" aria-labelledby="skills-title">
@@ -161,7 +164,9 @@ export function SkillsGlass({ children }: { children?: ReactNode }) {
                   <strong>{selected.name}</strong>
                   <p>{selected.learning
                     ? "Currently learning and building familiarity with this technology."
-                    : "Included in the skills inventory. See the projects and research sections for examples of the work around this area."}</p>
+                    : usedIn.length
+                      ? `Used in ${usedIn.join(", ")}.`
+                      : "Included in the skills inventory. See the projects and research sections for examples of the work around this area."}</p>
                 </div>
                 <button type="button" onClick={() => setSelected(null)} aria-label="Close technology details">×</button>
               </div>

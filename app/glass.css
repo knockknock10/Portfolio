@@ -3446,3 +3446,9 @@ html body .gl-oss__meta b { color: #17653d; }
 @media (max-width: 760px) {
   html body .gl-gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+/* Certificates: "Show all" control; Skills: less empty space underneath. */
+html body .gl-certs__more { display: flex; justify-content: center; margin-top: clamp(20px, 2.4vw, 32px); }
+html body #skills { padding-bottom: clamp(24px, 3.5vw, 52px); }
+html body .gl-skill-detail { background: rgba(255,255,255,.86); border: 1px solid rgba(74,134,255,.28); box-shadow: var(--lg-rim); color: var(--ink); }
+html body .gl-skill-detail small { color: var(--accent-text); }
