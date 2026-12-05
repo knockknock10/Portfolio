@@ -63,7 +63,16 @@ export function Certificates({ items, profileUrl, syncedAt }: Props) {
     return [["All", items.length] as const, ...Array.from(counts.entries()).sort((a, b) => b[1] - a[1])]
   }, [items])
 
-  const shown = filter === "All" ? items : items.filter((item) => categoryOf(item) === filter)
+  // Strongest first: a certificate file you can open, then an issuer link you can check. The rest sit behind "Show all".
+  const ranked = useMemo(
+    () => [...items].sort((x, y) => (y.file ? 2 : 0) + (y.verificationStatus === "verified" ? 1 : 0) - ((x.file ? 2 : 0) + (x.verificationStatus === "verified" ? 1 : 0))),
+    [items],
+  )
+  const FEATURED = 4
+  const [showAll, setShowAll] = useState(false)
+  // Previous behaviour (every credential at once) is kept as the "Show all" view.
+  // const shown = filter === "All" ? items : items.filter((item) => categoryOf(item) === filter)
+  const shown = filter === "All" ? (showAll ? ranked : ranked.slice(0, FEATURED)) : ranked.filter((item) => categoryOf(item) === filter)
   const verifiedCount = items.filter((item) => item.verificationStatus === "verified").length
 
   useEffect(() => {
@@ -97,7 +106,7 @@ export function Certificates({ items, profileUrl, syncedAt }: Props) {
               <h2 className="sk-h2" id="certs-title">Courses and certifications</h2>
             </div>
             <p className="sk-lede">
-              {items.length} credentials, {verifiedCount} with an issuer link you can check. Filter by area, or open one to see the certificate.
+              {items.length} credentials, {verifiedCount} with an issuer link you can check. The strongest are shown first; open one to see the certificate, or filter by area.
             </p>
           </div>
         </Reveal>
@@ -164,6 +173,13 @@ export function Certificates({ items, profileUrl, syncedAt }: Props) {
               })}
             </AnimatePresence>
           </motion.ul>
+          {filter === "All" && items.length > FEATURED ? (
+            <div className="gl-certs__more">
+              <button type="button" className="sk-btn sk-btn--small gl-btn" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+                {showAll ? "Show fewer" : `Show all ${items.length} credentials`}
+              </button>
+            </div>
+          ) : null}
         </Reveal>
       </div>
 
