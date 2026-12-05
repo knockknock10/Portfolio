@@ -77,7 +77,8 @@ export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: bui
               I build backend systems, get fixes merged into open-source projects other teams depend on, and research
               how to protect and understand speech audio.
             </p>
-            <p className="sk-hero__status">Looking for a software engineering internship.</p>
+            {/* Previous line: Looking for a software engineering internship. */}
+            <p className="sk-hero__status">Looking for a software engineering internship, with a particular interest in New York.</p>
 
             <div className="sk-hero__actions">
               <a className="sk-btn sk-btn--solid" href="#work" data-magnetic>
