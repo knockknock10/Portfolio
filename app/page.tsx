@@ -17,7 +17,8 @@ import { Marquee } from "@/components/site/Marquee"
 import { Glance } from "@/components/site/Glance"
 import { Kinetic } from "@/components/site/Kinetic"
 import { Motion } from "@/components/site/Motion"
-import { Scramble } from "@/components/site/Scramble"
+// import { Scramble } from "@/components/site/Scramble"  // heading letter-scramble switched off: it flashed random letters at readers
+import { Headed } from "@/components/site/Headed"
 // import { ProjectScroll } from "@/components/site/ProjectScroll" // pinned scroll version, replaced
 import { ProjectShowcase } from "@/components/site/ProjectShowcase"
 import { Terminal } from "@/components/site/Terminal"
@@ -163,7 +164,7 @@ export default async function HomePage() {
       <Interactions />
       <Kinetic />
       <Motion />
-      <Scramble />
+      {/* <Scramble /> */}
       <Liquid />
       <SideRail sections={links} />
       <LetterField />
@@ -223,6 +224,7 @@ export default async function HomePage() {
         <Certificates items={certificates} profileUrl={credly.profile} syncedAt={credly.syncedAt} />
         <Gallery photos={photos} />
         <About location={content.contact.location} />
+        <Headed />
         <Contact email={email} location={content.contact.location} links={contactLinks} />
       </main>
       <SiteFooter name={name} />

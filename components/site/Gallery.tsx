@@ -84,7 +84,8 @@ export function Gallery({ photos }: { photos: Photo[] }) {
               <h2 className="sk-h2" id="gallery-title">Outside the code</h2>
             </div>
             <div className="gl-gal__tools">
-              <p className="sk-lede">Friends, campus, trips and things I like. The wall drifts on its own and leans toward your cursor. Click any photo to look closer.</p>
+              {/* Previous copy kept: it said the wall leans toward your cursor, which does not apply on touch screens. */}
+              <p className="sk-lede">Friends, campus, trips and things I like. On a computer the wall drifts on its own and leans toward your pointer; on a phone it is a grid. Tap or click any photo to look closer.</p>
               <div className="gl-gal__switch" role="group" aria-label="Gallery layout">
                 {(["arc", "grid"] as const).map((v) => (
                   <button key={v} type="button" className="gl-gal__sw gl-magnet" aria-pressed={view === v} onClick={() => setView(v)}>
@@ -116,7 +117,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                           <span className="gl-gal__frame">
                             <img src={p.thumb} alt="" loading="lazy" decoding="async" draggable={false} />
                           </span>
-                          <span className="gl-gal__cap">{p.caption}</span>
+                          {p.caption && p.caption !== "Photo" ? <span className="gl-gal__cap">{p.caption}</span> : null}
                         </button>
                       )),
                     )}
