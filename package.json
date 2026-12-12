@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "node scripts/gallery-images.mjs && next build && node scripts/gallery-prune.mjs",
     "start": "next start",
+    "test": "node --test scripts/*.test.mjs",
     "lint": "eslint app components lib next.config.ts --ext .js,.jsx,.ts,.tsx",
     "format": "prettier --check .",
     "build:pages": "node scripts/gallery-images.mjs && GITHUB_PAGES=true next build && node scripts/gallery-prune.mjs"
