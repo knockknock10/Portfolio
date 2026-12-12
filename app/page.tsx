@@ -1,4 +1,5 @@
 import { Header, type NavLink } from "@/components/site/Header"
+import { TimesSquare } from "@/components/site/nyc/TimesSquare"
 import { Hero } from "@/components/site/Hero"
 // import { Work } from "@/components/site/Work" // replaced by ProjectScroll; kept for reference
 // import { Research } from "@/components/site/Research" // replaced by ResearchShowcase; kept for reference
@@ -47,6 +48,7 @@ import { getGallery } from "@/lib/gallery"
 import { Gallery } from "@/components/site/Gallery"
 
 const links: NavLink[] = [
+  { id: "times-square", label: "Times Square walk" },
   { id: "work", label: "Work" },
   { id: "tools", label: "Ask & terminal" },
   { id: "research", label: "Research" },
@@ -159,6 +161,7 @@ export default async function HomePage() {
 
       <DepthCards />
       {/* <CursorLens /> Preserved but disabled: no pointer-following lens. */}
+      <TimesSquare resumeHref={resumeHref} email={email} github={github} linkedin={linkedin} />
       <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} github={github} linkedin={linkedin} />
       <Premium />
       <main id="main-content" tabIndex={-1}>

@@ -105,13 +105,13 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
     const toggle = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
-        if (document.querySelector('[role="dialog"]')) return
+        if (!open && document.querySelector('[role="dialog"], dialog[open]')) return
         setOpen((value) => !value)
       }
     }
     window.addEventListener("keydown", toggle)
     return () => window.removeEventListener("keydown", toggle)
-  }, [])
+  }, [open])
   useEffect(() => {
     const panel = dialog.current!
     if (!open) return
@@ -159,8 +159,8 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
     requestAnimationFrame(() => {
       if (project >= 0) document.getElementById("pj-tab-" + project)?.click()
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
-      const offset = id === "top" ? 0 : -82
-      if (lenis) lenis.scrollTo(target, { offset, immediate: reduce, duration: 0.85, force: true })
+      const offset = id === "top" || id === "times-square" ? 0 : -82
+      if (lenis) lenis.scrollTo(target, { offset, immediate: reduce || destination === "times-square", duration: 0.85, force: true })
       else target.scrollIntoView({ behavior: reduce ? "instant" : "smooth" })
       history.replaceState(history.state, "", "#" + destination)
       if (keyboard) {
