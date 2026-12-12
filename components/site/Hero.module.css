@@ -215,6 +215,7 @@
 }
 .controls {
   position: absolute;
+  z-index: 2;
   right: max(5%, (100% - 1160px)/2);
   bottom: 24px;
   gap: 8px;
@@ -302,7 +303,7 @@
     width: 100%;
     right: auto;
     left: 0;
-    bottom: 0;
+    bottom: 68px;
   }
   .hero[data-album="true"] .scene {
     height: clamp(420px, 122vw, 548px);
@@ -310,7 +311,7 @@
   .book :global(.album) {
     max-width: 340px;
     width: clamp(245px, 72vw, 340px);
-    margin: 0 auto 68px;
+    margin: 0 auto;
   }
   .hero[data-album="true"] .controls {
     right: 50%;
