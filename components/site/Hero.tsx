@@ -3,6 +3,7 @@
 import { publicUrl } from "@/lib/public-url"
 
 import type { Photo } from "@/lib/gallery"
+import { Tide } from "./LiquidField"
 import { PortraitBook } from "./PortraitBook"
 import { ArrowRight, Download, GitHub, LinkedIn, Code } from "./icons"
 
@@ -18,24 +19,11 @@ type HeroProps = {
 export function Hero({ photos, email, resumeHref, github, linkedin, leetcode }: HeroProps) {
   return (
     <section className="sk-hero" id="top" aria-labelledby="hero-title">
-      <svg
-        className="itinerary"
-        viewBox="0 0 1440 720"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <path
-          d="M-80 670C95 608 457 676 670 365S973 19 1027 109C1094 229 768 192 895 64C1032-71 1322 87 1511 413"
-          strokeDasharray="4 9"
-        />
-        <path d="M656 372l38-26-9 44-11-15-18-3zM674 375l20-29" className="plane" />
-      </svg>
+      <Tide />
       <div className="sk-wrap">
         <div className="sk-hero__grid">
           <div>
             <p className="sk-hero__kicker">Software engineer &nbsp; / &nbsp; Amaravati, India</p>
-            {/* Previous heading: <h1 id="hero-title"><span>Sanjeev</span><span>Kumar</span></h1>
-                Letters now rise one after another; the label keeps it readable for screen readers. */}
             <h1 id="hero-title" aria-label="Sanjeev Kumar">
               {["Sanjeev", "Kumar"].map((word, line) => (
                 <span key={word} aria-hidden="true" className="gl-letters">

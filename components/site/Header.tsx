@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { useLenis } from "@/components/SmoothScrollProvider"
 import { publicUrl } from "@/lib/public-url"
 import { projects } from "./Work"
+import { BarLens } from "./BarLens"
 import styles from "./Header.module.css"
 
 export type NavLink = { id: string; label: string }
@@ -44,6 +45,7 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLElement>(null)
+  const primary = useRef<HTMLElement>(null)
   const all = [{ id: "top", label: "Home" }, ...links]
   const search = query.trim().toLowerCase()
   const matches = search
@@ -113,6 +115,22 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
     }
   }, [open, lenis])
 
+  function illuminate(link: HTMLElement | null) {
+    const nav = primary.current
+    if (!nav) return
+    const item = link ?? nav.querySelector<HTMLElement>("[aria-current]")
+    nav.style.setProperty("--lit", item ? "1" : "0")
+    if (!item) return
+    nav.style.setProperty("--left", item.offsetLeft + "px")
+    nav.style.setProperty("--width", item.offsetWidth + "px")
+  }
+  useEffect(() => {
+    const observer = new ResizeObserver(() => illuminate(null))
+    observer.observe(primary.current!)
+    illuminate(null)
+    return () => observer.disconnect()
+  }, [active])
+
   function go(event: MouseEvent<HTMLAnchorElement>, id: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const keyboard = event.detail === 0 || event.currentTarget.closest("dialog") !== null
@@ -139,7 +157,15 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
   return (
     <>
       <header className={`sk-header ${styles.header}`}>
-        <div className={styles.bar}>
+        <div
+          className={styles.bar}
+          onPointerMove={(e) => {
+            if (e.pointerType !== "mouse") return
+            const rect = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty("--glint", e.clientX - rect.left + "px")
+          }}
+        >
+          <BarLens />
           <a
             className={styles.home}
             href="#top"
@@ -149,12 +175,22 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
             <img width="38" height="38" alt="" src={publicUrl("/favicon.svg")} />
             <span>{name}</span>
           </a>
-          <nav className={styles.primary} aria-label="Main">
+          <nav
+            ref={primary}
+            className={styles.primary}
+            aria-label="Main"
+            onMouseLeave={() => illuminate(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) illuminate(null)
+            }}
+          >
             {links
               .filter((l) => mainLinks.includes(l.id))
               .map((l) => (
                 <a
                   key={l.id}
+                  onMouseEnter={(e) => illuminate(e.currentTarget)}
+                  onFocus={(e) => illuminate(e.currentTarget)}
                   href={"#" + l.id}
                   onClick={(e) => go(e, l.id)}
                   aria-current={active === l.id ? "location" : undefined}
@@ -247,10 +283,20 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
                   e.preventDefault()
                   list.current?.querySelectorAll("a")[selected]?.click()
                 }
-                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                const steps: Record<string, number> = {
+                  ArrowDown: 2,
+                  ArrowUp: -2,
+                  ArrowRight: 1,
+                  ArrowLeft: -1,
+                }
+                const step = steps[e.key]
+                if (step && (!query || Math.abs(step) === 2)) {
                   e.preventDefault()
                   const next =
-                    (selected + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length
+                    (selected +
+                      (query || results.length <= 2 ? Math.sign(step) : step) +
+                      results.length) %
+                    results.length
                   setSelected(next)
                   list.current?.querySelectorAll("a")[next]?.scrollIntoView({ block: "nearest" })
                 }

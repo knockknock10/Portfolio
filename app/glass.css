@@ -3266,8 +3266,6 @@ html body .gl-rs__plain b { font-weight: 650; }
 html body .sk-chip,
 html body .gl-cert,
 html body .gl-btn,
-html body .sk-btn,
-html body .sk-contact__row,
 html body .gl-glance__tile,
 html body .gl-oss__card,
 html body .sk-fact,
@@ -3340,23 +3338,6 @@ html body .sk-contact__row, html body .sk-contact__row:hover { padding: 26px 28p
   html body .sk-reveal[data-visible="true"] { animation: gl-depth 1.05s var(--water-ease) both; animation-delay: var(--reveal-delay, 0s); transform-origin: 50% 100%; }
 }
 
-/* Dot-matrix reveal: the portrait comes through a grid of dots that swell until they join up.
-   The mask is a hard-edged dot grid (no visible gradient); --dot is animated with a registered property. */
-@property --dot { syntax: "<length>"; inherits: false; initial-value: 13px; }
-@keyframes gl-dots { from { --dot: 0px; } to { --dot: 13px; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (mask-image: radial-gradient(#000, #000)) or (-webkit-mask-image: radial-gradient(#000, #000)) {
-    html body .sk-portrait__photo img {
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
-      mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
-      -webkit-mask-size: 16px 16px; mask-size: 16px 16px;
-      animation: gl-dots 1.9s cubic-bezier(.45,.05,.3,1) .2s both;
-    }
-  }
-}
-/* Hold the dot reveal until the opening screen has gone, so it is actually seen. */
-html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !important; }
-
 /* Project stage depth: the visual, the text and the stage shadow sit at different distances and shift against each
    other as the pointer moves, so the stage reads as layers in space. The stage itself keeps its own gentle tilt. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -3417,16 +3398,6 @@ html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !
     transform: rotateY(-32deg) translateZ(24px) !important;
     box-shadow: var(--lg-rim), -30px 40px 60px -26px rgba(29,29,31,.38);
   }
-}
-
-/* 4. Portrait: far stronger tilt, with the signal cards floating well in front of the photo. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html .sk-portrait[data-tilt] { transform: perspective(1100px) rotateX(calc(var(--dy, 0) * -13deg)) rotateY(calc(var(--dx, 0) * 20deg)) !important; transform-style: preserve-3d; }
-  html body .sk-portrait__shape { translate: calc(var(--dx, 0) * 26px) calc(var(--dy, 0) * 20px) -140px; }
-  html body .sk-portrait__photo { translate: calc(var(--dx, 0) * -12px) calc(var(--dy, 0) * -9px) 20px; }
-  html body .sk-portrait__signal { transform-style: preserve-3d; }
-  html body .sk-portrait__signal--top { translate: calc(var(--dx, 0) * 22px) calc(var(--dy, 0) * 16px) 120px; }
-  html body .sk-portrait__signal--bottom { translate: calc(var(--dx, 0) * 30px) calc(var(--dy, 0) * 22px) 160px; }
 }
 
 /* 5. Project stage: a clearer turn toward the pointer. */
