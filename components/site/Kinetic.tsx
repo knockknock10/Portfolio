@@ -5,7 +5,6 @@ import { useEffect } from "react"
 /**
  * Scroll-aware motion for the existing page:
  * - section headings reveal word by word as they enter the viewport
- * - the portrait details drift gently with scroll position
  *
  * The content remains ordinary text until this effect runs, so the page still
  * reads correctly without JavaScript and for visitors who prefer reduced motion.
@@ -63,49 +62,7 @@ export function Kinetic() {
       else heading.dataset.in = "true"
     })
 
-    const floatingCards = Array.from(document.querySelectorAll<HTMLElement>(".sk-portrait__signal"))
-    const ring = document.querySelector<HTMLElement>(".gl-ring")
-    let frame = 0
-
-    const updateScrollMotion = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        frame = 0
-        if (motionPreference.matches) return
-
-        const scrollY = window.scrollY
-        if (scrollY < window.innerHeight * 1.6) {
-          floatingCards.forEach((element, index) => {
-            const direction = index % 2 === 0 ? 1 : -1
-            element.style.translate = `0 ${direction * scrollY * 0.07}px 70px`
-          })
-        }
-
-        if (ring) ring.style.rotate = `${scrollY * 0.12}deg`
-      })
-    }
-
-    const handleMotionPreference = () => {
-      if (motionPreference.matches) {
-        if (frame) window.cancelAnimationFrame(frame)
-        frame = 0
-        floatingCards.forEach((element) => element.style.removeProperty("translate"))
-        ring?.style.removeProperty("rotate")
-      } else {
-        updateScrollMotion()
-      }
-    }
-
-    updateScrollMotion()
-    window.addEventListener("scroll", updateScrollMotion, { passive: true })
-    motionPreference.addEventListener("change", handleMotionPreference)
-
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener("scroll", updateScrollMotion)
-      motionPreference.removeEventListener("change", handleMotionPreference)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
+    return () => observer?.disconnect()
   }, [])
 
   return null

@@ -1751,42 +1751,10 @@ html .sk-portrait[data-tilt] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Opening curtain, statement, ambient colour                          */
+/* Statement, ambient colour                          */
 /* ------------------------------------------------------------------ */
 
 html { transition: background-color 1.4s ease; }
-
-.gl-intro { display: none; }
-html[data-intro="play"] .gl-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  animation: gl-curtain 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.25s both;
-  pointer-events: none;
-}
-html[data-intro="play"] .gl-intro span {
-  overflow: hidden;
-  font-size: clamp(1.6rem, 4.2vw, 3.2rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  animation: gl-intro-text 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes gl-curtain {
-  to { transform: translateY(-100%); visibility: hidden; }
-}
-@keyframes gl-intro-text {
-  0% { opacity: 0; transform: translateY(40%); }
-  35%, 80% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-30%); }
-}
-/* Hero entrance waits for the curtain */
-html[data-intro="play"] .sk-hero h1 .gl-letters i,
-html[data-intro="play"] .sk-hero__grid > div:first-child,
-html[data-intro="play"] .sk-portrait { animation-play-state: paused; }
 
 .gl-statement { padding: clamp(64px, 9vw, 128px) 0; }
 .gl-statement__text {
@@ -1806,86 +1774,8 @@ html[data-intro="play"] .sk-portrait { animation-play-state: paused; }
   color: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), rgba(16, 22, 29, 0.14));
 }
 @media (prefers-reduced-motion: reduce) {
-  .gl-intro { display: none !important; }
   html { transition: none; }
 }
-
-/* Opening screen */
-.gl-open {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  padding: clamp(20px, 3vw, 40px);
-  color: #f1ede5;
-  background: #1c1b17;
-  cursor: pointer;
-  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.gl-open[data-leaving="true"] { transform: translateY(-100%); }
-.gl-open .gl-wavefield { z-index: 0; opacity: 0.9; }
-.gl-open > *:not(canvas) { position: relative; z-index: 1; }
-.gl-open__top {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-.gl-open__name {
-  align-self: end;
-  margin: 0;
-  font-size: clamp(3.6rem, 13vw, 12.5rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-}
-.gl-open__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.gl-open__line i {
-  display: inline-block;
-  font-style: normal;
-  animation: gl-letter-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 60ms + 150ms);
-}
-.gl-open__role {
-  margin: clamp(14px, 2vw, 26px) 0 clamp(18px, 3vw, 40px);
-  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
-  opacity: 0.75;
-}
-.gl-open__bottom {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: clamp(14px, 3vw, 40px);
-}
-.gl-open__count {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.gl-open__bar { height: 1px; background: rgba(241, 237, 229, 0.22); }
-.gl-open__bar b { display: block; height: 100%; background: #f1ede5; transform-origin: left; }
-.gl-open__enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 22px;
-  font: inherit;
-  font-size: 0.95rem;
-  color: #1c1b17;
-  background: #f1ede5;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.gl-open__enter:hover { transform: translateY(2px); }
-html:not([data-intro="play"]) .gl-open { display: none; }
-@media (prefers-reduced-motion: reduce) { .gl-open { display: none !important; } }
 
 /* Contact finish */
 .gl-localtime {
@@ -2041,7 +1931,6 @@ html[data-theme="dark"] {
   --dark-2: #171611;
 }
 html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
-html[data-theme="dark"] .gl-open { background: #0d0c09; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 2; }
 html { transition: background-color .5s ease; }
@@ -2530,7 +2419,6 @@ html .sk-dark a { color: inherit; }
 .gl-term__chips { border-top-color: var(--rule); }
 .gl-term__chips button { color: var(--ink-2); background: rgba(255,255,255,.6); border-color: var(--rule); }
 .gl-term__chips button:hover { background: #fff; color: var(--ink); }
-.gl-open { background: #f5f5f7; color: var(--ink); }
 
 /* One heading voice across the page: tight, semibold, sans. The hero name keeps its serif contrast. */
 html .sk-h2, html .sk-section .sk-h2 {
@@ -2960,7 +2848,6 @@ html .ll-field { display: none; }
 .sc-host canvas { display: block; width: 100%; height: 100%; }
 
 /* Lusion-style 3D world replaces the old wire-wave field (kept in code, hidden). */
-html body .gl-wavefield, html body .gl-open .gl-wavefield { display: none; }
 
 /* No 3D shapes over the hero; they fade in after it. */
 html body .sc-host[data-hero="1"], html body .sc-host[data-hero="1"][data-ready="1"] { opacity: 0; }
@@ -3339,23 +3226,6 @@ html body .sk-contact__row, html body .sk-contact__row:hover { padding: 26px 28p
 @media (prefers-reduced-motion: no-preference) {
   html body .sk-reveal[data-visible="true"] { animation: gl-depth 1.05s var(--water-ease) both; animation-delay: var(--reveal-delay, 0s); transform-origin: 50% 100%; }
 }
-
-/* Dot-matrix reveal: the portrait comes through a grid of dots that swell until they join up.
-   The mask is a hard-edged dot grid (no visible gradient); --dot is animated with a registered property. */
-@property --dot { syntax: "<length>"; inherits: false; initial-value: 13px; }
-@keyframes gl-dots { from { --dot: 0px; } to { --dot: 13px; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (mask-image: radial-gradient(#000, #000)) or (-webkit-mask-image: radial-gradient(#000, #000)) {
-    html body .sk-portrait__photo img {
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
-      mask-image: radial-gradient(circle at 50% 50%, #000 var(--dot), transparent calc(var(--dot) + .6px));
-      -webkit-mask-size: 16px 16px; mask-size: 16px 16px;
-      animation: gl-dots 1.9s cubic-bezier(.45,.05,.3,1) .2s both;
-    }
-  }
-}
-/* Hold the dot reveal until the opening screen has gone, so it is actually seen. */
-html[data-intro="play"] .sk-portrait__photo img { animation-play-state: paused !important; }
 
 /* Project stage depth: the visual, the text and the stage shadow sit at different distances and shift against each
    other as the pointer moves, so the stage reads as layers in space. The stage itself keeps its own gentle tilt. */

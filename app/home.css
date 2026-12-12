@@ -1,0 +1,688 @@
+/* Keep the wordmark, five common destinations and menu on one glass surface. */
+.sk-header {
+  padding: 16px var(--gutter);
+  --edge-light: inset 0 1px 2px white, inset 0 -1px 3px #4775a923, 0 1px 2px #16355d12;
+}
+.sk-header[data-hidden="true"]:focus-within {
+  transform: none;
+}
+.sk-header::after {
+  height: 2px;
+  background: #426fad;
+}
+.sk-header__inner {
+  position: relative;
+  pointer-events: auto;
+  gap: 8px;
+  padding: 6px 7px 6px 19px;
+  border: 1px solid #ffffffed;
+  border-radius: 40px;
+  background: linear-gradient(116deg, #ffffffda, #f7faffac 55%, #ffffffcc);
+  box-shadow:
+    var(--edge-light),
+    0 9px 26px -10px #2d496c29;
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+html body .sk-header .sk-mark,
+html body .sk-header .sk-nav,
+html[data-lens] body .sk-header .sk-nav {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sk-header .sk-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  min-height: 42px;
+}
+.sk-mark svg {
+  color: #2559a4;
+  overflow: visible;
+}
+.sk-header .sk-nav {
+  position: relative;
+  display: none;
+}
+@media (min-width: 64rem) {
+  .sk-header .sk-nav {
+    display: flex;
+  }
+}
+html body .sk-header .sk-nav a {
+  padding: 13px clamp(10px, 1.09vw, 16px);
+  font-size: 0.91rem;
+  letter-spacing: -0.01em;
+}
+.sk-header .sk-nav a:focus-visible {
+  outline-offset: -3px;
+  border-radius: 100px;
+}
+.sk-header .sk-nav a[data-pill="true"] {
+  color: #113975;
+}
+.sk-header .sk-nav__pill {
+  background: linear-gradient(
+    165deg,
+    rgba(212, 230, 255, 0.77),
+    rgba(246, 251, 255, 0.7) 72%,
+    #cbdef9
+  );
+  box-shadow:
+    var(--edge-light),
+    inset 0 0 0 1px #739ac538;
+}
+.sk-header .sk-menu-button,
+.sk-header .sk-resume-link,
+.section-menu__foot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 16px;
+  font: 550 0.9rem/1 var(--font);
+  border-radius: 999px;
+}
+.sk-header .sk-menu-button {
+  color: #1b2d41;
+  background: linear-gradient(125deg, #eef5fd99, #ffffffc9);
+  border: 1px solid #28486a22;
+  box-shadow: var(--edge-light);
+}
+.sk-header .sk-menu-button[data-secondary="true"] {
+  color: #164987;
+  background: #dfedff;
+}
+.sk-header .sk-resume-link {
+  background: #152339;
+  color: white;
+  box-shadow:
+    inset 0 2px 3px #ffffff46,
+    0 3px 8px #2335621f;
+}
+.sk-header .sk-resume-link:hover {
+  background: #244780;
+}
+.sk-header .sk-resume-link::after {
+  opacity: 0.15;
+}
+.sk-header :is(.sk-menu-button, .sk-resume-link, .section-menu) svg,
+.lens-moments svg {
+  width: 16px;
+  height: 16px;
+}
+.sk-menu-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@media (max-width: 36rem) {
+  .sk-header {
+    padding: 12px 14px;
+  }
+  .sk-header__inner {
+    padding: 4px 4px 4px 14px;
+  }
+  .sk-header .sk-resume-link {
+    display: none;
+  }
+  .sk-header .sk-mark {
+    gap: 8px;
+    font-size: 0.96rem;
+  }
+  .sk-header .sk-mark svg {
+    width: 22px;
+  }
+  .sk-header .sk-menu-button {
+    min-height: 44px;
+    padding: 0 13px;
+  }
+}
+
+/* A native modal keeps focus inside the section list and restores it on Escape. */
+.section-menu {
+  margin: max(14px, env(safe-area-inset-top)) auto auto;
+  width: min(632px, calc(100% - 24px));
+  max-height: calc(100dvh - 34px - env(safe-area-inset-top));
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #fffffff5, #eef5ffed);
+  color: #172839;
+  pointer-events: auto;
+  box-shadow:
+    var(--edge-light),
+    0 36px 88px -20px #132c594c;
+}
+.section-menu::backdrop {
+  background: #17335042;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.section-menu__body {
+  padding: 10px 15px 16px;
+}
+.section-menu__top,
+.section-menu__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-menu__top {
+  font-weight: 630;
+  letter-spacing: -0.02em;
+  padding-left: 11px;
+}
+.section-menu nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
+  margin: 18px 0;
+}
+.section-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  min-height: 44px;
+  border-radius: 15px;
+  font-size: 1.19rem;
+  font-weight: 540;
+  letter-spacing: -0.026em;
+}
+.section-menu nav a:is([aria-current], :hover, :focus-visible) {
+  color: #124783;
+  box-shadow: var(--edge-light);
+  background: #fff9;
+}
+.section-menu small {
+  font: 0.69rem var(--font-mono);
+  color: #496588;
+}
+.section-menu nav a svg {
+  margin-left: auto;
+  color: #517295;
+}
+.section-menu__foot {
+  border-top: 1px solid #152c4820;
+  padding-top: 10px;
+}
+.section-menu__foot a:hover {
+  background: white;
+}
+@media (max-width: 36rem) {
+  .section-menu nav {
+    grid-template-columns: 1fr;
+    margin: 10px 0;
+    gap: 0;
+  }
+  .section-menu nav a {
+    padding: 7px 12px;
+    font-size: 1.1rem;
+  }
+}
+
+/* The original two typefaces and the portrait share the first viewport. */
+.sk-hero {
+  padding-top: clamp(111px, 14svh, 156px);
+  background: radial-gradient(
+    ellipse 51% 47% at 78% 32%,
+    #dbeafa 0%,
+    #ecf3fc88 60%,
+    transparent 100%
+  );
+}
+.sk-hero .sk-hero__grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(18px, 3.5vw, 48px);
+  row-gap: clamp(18px, 2.6svh, 32px);
+  animation: none;
+}
+.sk-hero__grid > .sk-hero__intro:first-child {
+  align-self: end;
+  animation: none;
+}
+.sk-hero__bio {
+  align-self: start;
+}
+.sk-hero .sk-hero__kicker {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #44566b;
+  font-size: clamp(0.8rem, 1.16vw, 0.96rem);
+  letter-spacing: 0.005em;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sk-hero__kicker span {
+  margin: 0 0.18em;
+  color: #38619a;
+}
+.sk-hero h1 {
+  margin: 0.18em 0 0;
+  font-size: clamp(4.8rem, min(10.6vw, 15svh), 8.45rem);
+  line-height: 0.94;
+  color: #111e30;
+}
+.sk-hero h1 .gl-letters {
+  overflow: visible;
+}
+.sk-hero h1 .gl-letters i {
+  animation: none;
+}
+.sk-hero h1 span:last-child {
+  color: #244f88;
+}
+.sk-hero .sk-hero__lede {
+  max-width: 29em;
+  color: #29384c;
+  line-height: 1.44;
+  font-size: clamp(1.04rem, 1.58vw, 1.34rem);
+  text-wrap: pretty;
+}
+.sk-hero .sk-hero__status {
+  margin-top: 12px;
+  line-height: 1.48;
+  color: #475971;
+  font-size: clamp(0.9rem, 1.2vw, 1.01rem);
+}
+.sk-hero .sk-hero__actions {
+  margin-top: clamp(20px, 3.1svh, 34px);
+  gap: 10px;
+}
+.sk-hero .sk-btn {
+  padding: 0 clamp(13px, 1.6vw, 23px);
+  min-height: 48px;
+  border: 1px solid #203c601f;
+  font-size: clamp(0.88rem, 1.15vw, 0.99rem);
+  box-shadow:
+    inset 0 2px 2px #ffffffad,
+    inset 0 -2px 5px #27407714,
+    0 4px 12px -5px #26486c21;
+}
+.sk-hero .sk-btn--solid {
+  background: #152339;
+  box-shadow:
+    inset 0 2px 4px #ffffff4a,
+    0 8px 16px -9px #15233988;
+}
+.sk-hero .sk-btn--solid::before {
+  background: #234e89;
+}
+.sk-hero .sk-hero__links {
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: #374b61;
+  gap: 10px 23px;
+}
+.sk-hero__links a:hover {
+  color: #164f9b;
+}
+.sk-hero__links svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The glass artwork is split at its equator. Both halves rotate together,
+   with the photograph between them, so their edges stay joined. */
+.sk-hero .sk-portrait {
+  grid-column: 2;
+  grid-row: 1/3;
+  max-width: 560px;
+  aspect-ratio: 1.17;
+  margin: auto;
+  animation: none;
+  perspective: 1100px;
+}
+.portrait-lens {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%) rotateX(calc(var(--dy) * -7deg + var(--drift, 0) * 10deg))
+    rotateY(calc(var(--dx) * 10deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+}
+.lens-photo {
+  position: absolute;
+  inset: 14.3% 17.15%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #ffffffdb,
+    0 0 0 7px #ffffff57,
+    0 9px 24px #244f8140,
+    0 48px 68px -30px #203b6040;
+  transform: translate(calc(var(--dx) * -6px), calc(var(--dy) * -5px));
+  background: #d4e4f5;
+}
+.lens-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: 50% 59%;
+  transform: scale(1.14) translateY(-1.8%);
+}
+.lens-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 72% 45% at calc(25% + var(--dx) * 36%) calc(6% + var(--dy) * 13%),
+    #ffffff5c,
+    transparent 80%
+  );
+  box-shadow:
+    inset 0 0 0 3px #ffffffab,
+    inset 2px 6px 11px #fff8,
+    inset -4px -5px 10px #183e6945;
+}
+.lens-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  rotate: calc(-29deg + var(--dx) * 6deg + var(--dy) * 3deg + var(--drift, 0) * 19deg);
+}
+.lens-ring--back {
+  clip-path: inset(0 0 49.9% 0);
+  transform: translateZ(-1px);
+}
+.lens-ring--front {
+  clip-path: inset(50% 0 0);
+  transform: translateZ(1px);
+}
+.lens-drop {
+  position: absolute;
+  width: 8.6%;
+  left: 14%;
+  top: 17%;
+  transform: translateZ(54px) translate(calc(var(--dx) * 13px), calc(var(--dy) * 10px));
+  filter: drop-shadow(2px 8px 5px #24579522);
+}
+.lens-drop--near {
+  top: 67%;
+  left: 88%;
+  width: 4.6%;
+  transform: translateZ(90px) translate(calc(var(--dx) * 14px), calc(var(--dy) * 12px))
+    rotate(100deg);
+}
+.lens-moments {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 6px 15px 6px 8px;
+  border: 1px solid #fff;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 570;
+  color: #17293f;
+  background: linear-gradient(125deg, #ffffffac, #eef7ffb5);
+  -webkit-backdrop-filter: blur(17px) saturate(1.55);
+  backdrop-filter: blur(17px) saturate(1.55);
+  box-shadow: var(--lg-rim);
+}
+.lens-moments span {
+  display: flex;
+  padding-left: 10px;
+}
+.lens-moments img {
+  object-fit: cover;
+  border-radius: 50%;
+  margin-left: -10px;
+  border: 2px solid white;
+  transition: transform 0.45s var(--ease);
+}
+.lens-moments:hover {
+  background: #fff;
+}
+.lens-moments:hover img:first-child {
+  transform: translate(-4px, -3px) rotate(-9deg);
+}
+.lens-moments:hover img:last-child {
+  transform: translate(4px, -3px) rotate(9deg);
+}
+
+.sk-hero .sk-hero__explorer {
+  max-width: none;
+  margin-top: clamp(42px, 7svh, 78px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 32px;
+  align-items: center;
+  border-top: 1px solid #43546c22;
+  padding-top: 24px;
+}
+.sk-hero__explorer .sk-hero__explorer-head {
+  padding: 0;
+  align-self: end;
+}
+.sk-hero__explorer .sk-hero__focus {
+  align-self: start;
+}
+.sk-hero__explorer .sk-hero__focus-preview {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
+}
+@media (max-width: 68rem) {
+  .sk-hero .sk-hero__explorer {
+    grid-template-columns: 1fr;
+  }
+  .sk-hero__explorer .sk-hero__focus-preview {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 56rem) {
+  .sk-hero .sk-btn {
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 0.85rem;
+    min-height: 44px;
+  }
+  .sk-hero .sk-hero__actions {
+    gap: 7px;
+  }
+  .sk-hero .sk-hero__links {
+    gap: 10px 16px;
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 47rem) {
+  .sk-hero {
+    padding-top: 94px;
+    background: radial-gradient(
+      ellipse 78% 30% at 52% 28%,
+      #dbeafa 0%,
+      #ecf3fc88 66%,
+      transparent 100%
+    );
+  }
+  .sk-hero .sk-hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 18px;
+  }
+  .sk-hero .sk-hero__kicker {
+    font-size: clamp(0.7rem, 3.15vw, 0.89rem);
+  }
+  .sk-hero h1 {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.18em;
+    font-size: min(12.65vw, 5.4rem);
+    margin-top: 0.25em;
+  }
+  .sk-hero .sk-portrait {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 385px, 43svh);
+    min-width: min(260px, 100%);
+  }
+  .lens-moments {
+    right: 1%;
+    bottom: 0;
+    font-size: 0.79rem;
+    gap: 5px;
+    padding: 5px 11px 5px 6px;
+    min-height: 44px;
+  }
+  .lens-moments img {
+    width: 27px;
+    height: 27px;
+  }
+  .sk-hero .sk-hero__bio {
+    max-width: 31rem;
+    margin-inline: auto;
+  }
+  .sk-hero .sk-hero__lede {
+    font-size: clamp(1rem, 4.3vw, 1.16rem);
+    text-wrap: balance;
+  }
+  .sk-hero .sk-hero__status {
+    text-wrap: balance;
+  }
+  .sk-hero .sk-hero__actions,
+  .sk-hero .sk-hero__links {
+    justify-content: center;
+  }
+  .sk-hero .sk-hero__focus-chip {
+    flex-grow: 1;
+    justify-content: center;
+  }
+}
+@media (max-width: 23rem) {
+  .sk-hero .sk-btn {
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+  .sk-hero .sk-btn svg {
+    display: none;
+  }
+  .sk-hero .sk-hero__links {
+    gap: 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* On arrival a wave crosses the name and the glass settles into place.
+   Everything is already in its final layout and accepts input throughout. */
+@media (prefers-reduced-motion: no-preference) {
+  .section-menu[open] {
+    animation: menu-in 0.32s var(--ease);
+  }
+  html[data-arrival] .sk-hero h1 .gl-letters i {
+    animation: water-type 0.68s var(--ease) calc(var(--i) * 24ms) backwards;
+    transform-origin: 50% 70%;
+  }
+  html[data-arrival] .portrait-lens {
+    animation: surface 0.92s var(--ease) backwards;
+  }
+  html[data-arrival] .lens-ring {
+    animation: turn-in 1.08s cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+  }
+  html[data-arrival] .sk-portrait::before,
+  html[data-arrival] .sk-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 8% 17%;
+    border: 2px solid #ffffffcf;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 -7px 14px #94b9ec55,
+      0 8px 22px #a8c3ee44;
+    pointer-events: none;
+    opacity: 0;
+    animation: surface-ring 1.12s ease-out;
+  }
+  html[data-arrival] .sk-portrait::after {
+    animation-delay: 0.13s;
+  }
+}
+@keyframes water-type {
+  from {
+    opacity: 0.28;
+    transform: perspective(300px) rotateX(-43deg) scale(0.87);
+    filter: blur(5px);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(300px) rotateX(6deg) scale(1.03);
+    filter: blur(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes surface {
+  from {
+    scale: 0.66;
+    opacity: 0.35;
+  }
+  65% {
+    scale: 1.025;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes surface-ring {
+  from {
+    scale: 0.68;
+    opacity: 0.2;
+  }
+  34% {
+    opacity: 1;
+  }
+  to {
+    scale: 1.65;
+    opacity: 0;
+  }
+}
+@keyframes turn-in {
+  from {
+    rotate: -72deg;
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+}
+@keyframes menu-in {
+  from {
+    transform: perspective(880px) translateY(-14px) rotateX(-9deg) scale(0.97);
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-header,
+  .sk-header *,
+  .sk-hero .sk-hero__grid * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .lens-moments:hover img {
+    transform: none;
+  }
+}
