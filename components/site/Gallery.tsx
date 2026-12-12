@@ -85,7 +85,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             </div>
             <div className="gl-gal__tools">
               {/* Previous copy kept: it said the wall leans toward your cursor, which does not apply on touch screens. */}
-              <p className="sk-lede">Friends, campus, trips and things I like. On a computer the wall drifts on its own and leans toward your pointer; on a phone it is a grid. Tap or click any photo to look closer.</p>
+              <p className="sk-lede">Campus, friends and a few stops along the way.</p>
               <div className="gl-gal__switch" role="group" aria-label="Gallery layout">
                 {(["arc", "grid"] as const).map((v) => (
                   <button key={v} type="button" className="gl-gal__sw gl-magnet" aria-pressed={view === v} onClick={() => setView(v)}>

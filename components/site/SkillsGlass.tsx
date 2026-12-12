@@ -87,8 +87,7 @@ export function SkillsGlass({ children }: { children?: ReactNode }) {
               <h2 className="sk-h2" id="skills-title">What I work with</h2>
             </div>
             <p className="sk-lede">
-              Go, Java and C++ for backend and systems work; React and Node for web applications; Python for research.
-              Browse by discipline or search the inventory. Rust is marked separately as learning.
+              I use Go, Java and C++ for systems work, React and Node.js for the web, and Python for speech research.
             </p>
           </div>
         </Reveal>

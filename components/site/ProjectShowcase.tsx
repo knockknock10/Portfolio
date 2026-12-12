@@ -154,7 +154,7 @@ export function ProjectShowcase({ repoCount: builtRepoCount }: { repoCount: numb
 
         {typeof repoCount === "number" ? (
           <p className="gl-pj__note">
-            There are {repoCount} public repositories in total, including smaller experiments and my DSA practice.{" "}
+            More experiments and algorithm practice across {repoCount} public repositories.{" "}
             <a href="https://github.com/knockknock10" target="_blank" rel="noreferrer">Browse them on GitHub ↗</a>
           </p>
         ) : null}

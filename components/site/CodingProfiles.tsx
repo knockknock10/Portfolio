@@ -58,8 +58,8 @@ export function GithubProfile({ githubUrl }: { githubUrl: string }) {
       <div className="sk-wrap">
         <header className="gl-cp__head fx-clip">
           <p className="sk-eyebrow">On GitHub</p>
-          <h2 id="github-title">Every commit, in the open.</h2>
-          <p>The graph below is live. The badges are the ones GitHub gave me.</p>
+          <h2 id="github-title">Activity on GitHub</h2>
+          <p>My contributions across personal projects and shared repositories.</p>
         </header>
 
         <div className="gl-cp__stage gl-pane fx-zoom">
@@ -98,7 +98,7 @@ export function GithubProfile({ githubUrl }: { githubUrl: string }) {
               ))}
             </ul>
 
-            <h3 className="gl-cp__sub">Contribution graph</h3>
+
             <div className="gl-cp__graph"><ContributionGraph profileUrl={githubUrl} /></div>
             <a className="gl-btn" href={githubUrl} target="_blank" rel="noreferrer">Open GitHub profile ↗</a>
           </div>
@@ -131,8 +131,8 @@ export function CodingProfiles() {
       <div className="sk-wrap">
         <header className="gl-cp__head fx-clip">
           <p className="sk-eyebrow">Problem solving</p>
-          <h2 id="profiles-title">Practice, on the record.</h2>
-          <p>Contests, ratings and certificates from the sites I practise on. Pick one.</p>
+          <h2 id="profiles-title">Competitive programming</h2>
+          <p>LeetCode, Codeforces and HackerRank.</p>
         </header>
 
         <div ref={tabsRef} className="gl-cp__tabs" role="tablist" aria-label="Coding profiles" data-liquid onKeyDown={(e) => {

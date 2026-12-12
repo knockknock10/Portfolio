@@ -68,7 +68,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
-    if (navigation?.type !== "reload") return
+    if (navigation?.type !== "reload" || window.location.hash) return
 
     // On a hard refresh, start at the top even if the browser kept the previous scroll position/hash.
     window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)

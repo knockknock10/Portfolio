@@ -27,12 +27,12 @@ export function OpenSourceShowcase({ data: snapshot, profileUrl }: { data: Upstr
       <div className="sk-wrap">
         <header className="gl-oss__head fx-clip">
           <p className="sk-eyebrow">Open source</p>
-          <h2 id="oss-title">Code in other people’s projects.</h2>
+          <h2 id="oss-title">Merged upstream.</h2>
         </header>
         <article className="merge-story gl-pane">
           <div>
             <p className="sk-eyebrow">Apache Camel K · Deployment rollback</p>
-            <h3>Put the cluster back the way we found it.</h3>
+            <h3>Recovering from a partial deployment</h3>
             <p>I saved the previous state of Kubernetes resources before deployment. When a write fails, Camel K can work backwards, removing new resources and restoring the ones that were already there.</p>
             <p>The regression test simulates an error after a write has persisted. That’s the case where simply stopping would leave the deployment half updated.</p>
             <a className="gl-btn gl-btn--solid" href="https://github.com/apache/camel-k/pull/6997" target="_blank" rel="noreferrer">Review the patch #6997 ↗</a>

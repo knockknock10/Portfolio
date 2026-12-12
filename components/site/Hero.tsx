@@ -1,13 +1,10 @@
 "use client"
 
-import { useState } from "react"
 import { publicUrl } from "@/lib/public-url"
-import { useLiveGithub } from "./useLiveGithub"
+
 import type { Photo } from "@/lib/gallery"
 import { PortraitBook } from "./PortraitBook"
-import { ArrowRight, ArrowUpRight, Download, GitHub, LinkedIn, Code } from "./icons"
-
-export type Fact = { value: string; label: string; live?: "merged" | "projects" }
+import { ArrowRight, Download, GitHub, LinkedIn, Code } from "./icons"
 
 type HeroProps = {
   photos: Photo[]
@@ -16,55 +13,23 @@ type HeroProps = {
   github: string | null
   linkedin: string | null
   leetcode: string | null
-  facts: Fact[]
 }
 
-const focusAreas = [
-  {
-    id: "systems",
-    label: "Backend",
-    title: "Aevor",
-    note: "Turning a GitHub issue into a patch that someone can review before it ships.",
-    href: "#work",
-  },
-  {
-    id: "open-source",
-    label: "Open source",
-    title: "Apache Camel K",
-    note: "Restoring Kubernetes resources after a deployment fails halfway through.",
-    href: "#open-source",
-  },
-  {
-    id: "research",
-    label: "Research",
-    title: "SemBind",
-    note: "Finding places to hide a watermark where it barely changes a speech transcript.",
-    href: "#research",
-  },
-]
-
-export function Hero({
-  photos,
-  email,
-  resumeHref,
-  github,
-  linkedin,
-  leetcode,
-  facts: builtFacts,
-}: HeroProps) {
-  const live = useLiveGithub()
-  const facts = builtFacts.map((fact) =>
-    live && fact.live === "merged"
-      ? { ...fact, value: String(live.upstream.mergedCount) }
-      : live && fact.live === "projects"
-        ? { ...fact, value: String(live.upstream.projectCount) }
-        : fact,
-  )
-  const [activeFocus, setActiveFocus] = useState("open-source")
-  const selected = focusAreas.find((item) => item.id === activeFocus) ?? focusAreas[2]
-
+export function Hero({ photos, email, resumeHref, github, linkedin, leetcode }: HeroProps) {
   return (
     <section className="sk-hero" id="top" aria-labelledby="hero-title">
+      <svg
+        className="itinerary"
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          d="M-80 670C95 608 457 676 670 365S973 19 1027 109C1094 229 768 192 895 64C1032-71 1322 87 1511 413"
+          strokeDasharray="4 9"
+        />
+        <path d="M656 372l38-26-9 44-11-15-18-3zM674 375l20-29" className="plane" />
+      </svg>
       <div className="sk-wrap">
         <div className="sk-hero__grid">
           <div>
@@ -83,8 +48,8 @@ export function Hero({
               ))}
             </h1>
             <p className="sk-hero__lede">
-              I build backend systems and developer tools. Recently I added deployment rollback to{" "}
-              <a href="https://github.com/apache/camel-k/pull/6997">Apache Camel K ↗</a>.
+              I build backend systems and developer tools. I added deployment rollback to{" "}
+              <a href="https://github.com/apache/camel-k/pull/6997">Apache Camel K</a>.
             </p>
             <p className="sk-hero__status">Open to software engineering internships.</p>
 
@@ -129,49 +94,6 @@ export function Hero({
 
           <PortraitBook photos={photos} portrait={publicUrl("/images/sanjeev-portrait.webp")} />
         </div>
-        <div className="sk-hero__explorer">
-          <div className="sk-hero__explorer-head">
-            <span>Explore my work</span>
-          </div>
-          <nav className="sk-hero__focus" aria-label="Explore my focus areas">
-            {focusAreas.map((item, index) => (
-              <a
-                className="sk-hero__focus-chip"
-                key={item.id}
-                href={item.href}
-                data-active={activeFocus === item.id}
-                onMouseEnter={() => setActiveFocus(item.id)}
-                onFocus={() => setActiveFocus(item.id)}
-                onClick={() => setActiveFocus(item.id)}
-              >
-                <span className="sk-hero__focus-index">{String(index + 1).padStart(2, "0")}</span>
-                <span>{item.label}</span>
-                <ArrowUpRight />
-              </a>
-            ))}
-          </nav>
-          <div className="sk-hero__focus-preview" aria-live="polite" key={selected.id}>
-            <strong>{selected.title}</strong>
-            <p>{selected.note}</p>
-            <a href={selected.href}>
-              View work <ArrowRight />
-            </a>
-          </div>
-        </div>
-
-        {facts.length ? (
-          <dl className="sk-facts">
-            {facts.map((fact) => (
-              <div className="sk-fact" key={fact.label} data-tilt>
-                <dt style={{ display: "none" }}>{fact.label}</dt>
-                <dd>
-                  <strong>{fact.value}</strong>
-                  <span>{fact.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
       </div>
     </section>
   )

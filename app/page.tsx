@@ -1,5 +1,5 @@
 import { Header, type NavLink } from "@/components/site/Header"
-import { Hero, type Fact } from "@/components/site/Hero"
+import { Hero } from "@/components/site/Hero"
 // import { Work } from "@/components/site/Work" // replaced by ProjectScroll; kept for reference
 // import { Research } from "@/components/site/Research" // replaced by ResearchShowcase; kept for reference
 import { ResearchShowcase } from "@/components/site/ResearchShowcase"
@@ -23,7 +23,7 @@ import { Headed } from "@/components/site/Headed"
 import { ProjectShowcase } from "@/components/site/ProjectShowcase"
 import { Terminal } from "@/components/site/Terminal"
 import { Ask } from "@/components/site/Ask"
-import { SideRail } from "@/components/site/SideRail"
+
 import { LetterField } from "@/components/site/LetterField"
 import { PortraitDepth } from "@/components/site/PortraitDepth"
 import { DepthCards } from "@/components/site/DepthCards"
@@ -52,6 +52,7 @@ import { Gallery } from "@/components/site/Gallery"
 
 const links: NavLink[] = [
   { id: "work", label: "Work" },
+  { id: "tools", label: "Ask & terminal" },
   { id: "research", label: "Research" },
   { id: "open-source", label: "Open source" },
   { id: "github", label: "GitHub" },
@@ -61,6 +62,7 @@ const links: NavLink[] = [
   { id: "certificates", label: "Certificates" },
   { id: "gallery", label: "Moments" },
   { id: "about", label: "About" },
+  { id: "headed", label: "New York" },
   { id: "contact", label: "Contact" },
 ]
 
@@ -137,14 +139,6 @@ export default async function HomePage() {
   const linkedin = socialUrl(content.socials, /linkedin/i)
   const leetcode = socialUrl(content.socials, /leetcode/i)
 
-  // LeetCode figures stay in the practice section with their source snapshot date.
-  // The hero only carries contribution metrics built from the upstream PR index.
-  const factList: (Fact | null)[] = [
-    upstream.available ? { value: String(upstream.mergedCount), label: "pull requests merged upstream", live: "merged" as const } : null,
-    upstream.available ? { value: String(upstream.projectCount), label: "upstream projects contributed to", live: "projects" as const } : null,
-  ]
-  const facts = factList.filter((fact): fact is Fact => fact !== null)
-
   const paper = research.find((item) => /sembind/i.test(item.title)) ?? research[0] ?? null
   const otherResearch = research.filter((item) => item !== paper)
 
@@ -166,30 +160,21 @@ export default async function HomePage() {
       <Motion />
       {/* <Scramble /> */}
       <Liquid />
-      <SideRail sections={links} />
+
       <LetterField />
       <PortraitDepth />
       <DepthCards />
       <AmbientTone />
       {/* <CursorLens /> Preserved but disabled: no pointer-following lens. */}
-      <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} />
-      <Premium
-        sections={navLinks.map(({ id, label }) => ({ id, label }))}
-        email={email}
-        resumeHref={resumeHref}
-        github={github}
-        linkedin={linkedin}
-      />
+      <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} github={github} linkedin={linkedin} />
+      <Premium />
       <main id="main-content" tabIndex={-1}>
-        <Hero photos={photos} email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} facts={facts} />
-        <Marquee
-          projects={upstream.available ? upstream.projects.map((project) => project.name) : []}
-          stack={["Go", "Java", "C++", "Python", "React", "Node.js", "MongoDB", "PostgreSQL", "Docker", "Linux"]}
-        />
+        <Hero photos={photos} email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} />
         <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} />
         {/* Previous workbench kept for reference, replaced by the scroll showcase:
         <Work repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} /> */}
         <ProjectShowcase repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} />
+        <div id="tools" className="tool-pair">
         <Ask />
         <Terminal
           email={email}
@@ -197,6 +182,7 @@ export default async function HomePage() {
           resumeHref={resumeHref}
           snapshot={upstream.available ? { merged: upstream.mergedCount, open: upstream.openCount, orgs: upstream.projectCount, repos: typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null } : null}
         />
+        </div>
         {/* <Research paper={paper} other={otherResearch} /> */}
         <ResearchShowcase paper={paper} other={otherResearch} />
         {/*
@@ -209,6 +195,10 @@ export default async function HomePage() {
           text="A deployment fails after Kubernetes has already saved a change. *What should we undo?*"
         />
         <OpenSourceShowcase data={upstream} profileUrl={github ?? "https://github.com/knockknock10"} />
+        <Marquee
+          projects={upstream.available ? upstream.projects.map((project) => project.name) : []}
+          stack={["Go", "Java", "C++", "Python", "React", "Node.js", "MongoDB", "PostgreSQL", "Docker", "Linux"]}
+        />
         <GithubProfile githubUrl={github ?? "https://github.com/knockknock10"} />
         <CodingProfiles />
         <Experience internships={internships} />

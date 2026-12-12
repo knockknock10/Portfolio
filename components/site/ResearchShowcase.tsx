@@ -43,7 +43,13 @@ export function ResearchShowcase({ paper }: { paper: ResearchItem | null; other:
       <div className="sk-wrap gl-rs__grid">
         <header className="gl-rs__head fx-left">
           <p className="sk-eyebrow">Research &amp; exploration</p>
-          <h2 id="research-title">What does a machine hear?</h2>
+          <h2 id="research-title">What does a machine <em>hear?</em></h2>
+          <svg className="speech-lines" viewBox="0 0 400 110" aria-hidden="true">
+            {Array.from({length:100},(_,i)=>{
+              const height = Math.round(3 + 45*Math.sin(i*.083)**2*(.45+.55*Math.cos(i*1.3)**2))
+              return <path key={i} d={`M${2+i*4} ${55-height}v${2*height}`} stroke={i>45&&i<65?"#ffac77":"#a8d1ff"} strokeWidth="2.4" strokeLinecap="round"/>
+            })}
+          </svg>
           <p>I study which details in a recording can change without altering a transcript, and which details a system needs to remember.</p>
         </header>
 

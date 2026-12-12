@@ -1,184 +1,319 @@
 "use client"
 
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion"
-// import { ThemeToggle } from "./ThemeToggle"
-import { useCallback, useEffect, useState, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { useLenis } from "@/components/SmoothScrollProvider"
+import { publicUrl } from "@/lib/public-url"
+import { projects } from "./Work"
+import styles from "./Header.module.css"
 
 export type NavLink = { id: string; label: string }
-
-type HeaderProps = {
+type Props = {
   name: string
   links: NavLink[]
   resumeHref: string
   email: string | null
+  github: string | null
+  linkedin: string | null
 }
 
-export function Header({ name, links, resumeHref, email }: HeaderProps) {
+const mainLinks = ["work", "research", "open-source", "about", "contact"]
+const topics: Record<string, string> = {
+  top: "home sanjeev kumar",
+  work: "projects",
+  research: "sembind audio paper speech watermarking",
+  "open-source": "apache camel k jenkins kestra pull requests",
+  profiles: "leetcode codeforces hackerrank",
+  experience: "internships ccc digital",
+  gallery: "photos campus",
+  certificates: "credentials credly",
+  skills: "languages databases cloud",
+  about: "education",
+  contact: "email internship",
+  headed: "new york amaravati",
+  tools: "terminal ask",
+}
+
+export function Header({ name, links, resumeHref, email, github, linkedin }: Props) {
   const lenis = useLenis()
-  const reduceMotion = useReducedMotion()
-  const [active, setActive] = useState<string | null>(null)
-  const [hovered, setHovered] = useState<string | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState("top")
+  const [query, setQuery] = useState("")
+  const [selected, setSelected] = useState(0)
+  const [shortcut, setShortcut] = useState("⌘K")
+  const [copied, setCopied] = useState(false)
+  const [open, setOpen] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const list = useRef<HTMLElement>(null)
+  const all = [{ id: "top", label: "Home" }, ...links]
+  const search = query.trim().toLowerCase()
+  const matches = search
+    ? projects.filter((project) => project.title.toLowerCase().includes(search))
+    : []
+  const results = all
+    .filter(({ id, label }) => (label + " " + (topics[id] ?? "")).toLowerCase().includes(search))
+    .concat(matches.map((project) => ({ id: "project-" + project.title, label: project.title })))
+  const highlighted = mainLinks.includes(active) ? active : "index"
 
-  // Track which section is under the middle of the viewport.
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.id))
-      .filter((element): element is HTMLElement => element !== null)
-    if (!sections.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        }
-      },
-      { rootMargin: "-42% 0px -52% 0px" },
-    )
-    sections.forEach((section) => observer.observe(section))
-
-    const onScroll = () => {
-      if (window.scrollY < 240) setActive(null)
+    const targets = links
+      .map((l) => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => !!el)
+    let frame = 0
+    const sync = () => {
+      frame = 0
+      const threshold = Math.max(112, innerHeight * 0.32)
+      const match = targets.filter((el) => el.getBoundingClientRect().top <= threshold).pop()
+      setActive(match?.id ?? "top")
     }
-    window.addEventListener("scroll", onScroll, { passive: true })
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(sync)
+    }
+    sync()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
     return () => {
-      observer.disconnect()
-      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      cancelAnimationFrame(frame)
     }
   }, [links])
 
-  // Freeze page scroll while the mobile menu is open.
   useEffect(() => {
-    if (!menuOpen) return
+    setShortcut(/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K")
+    const toggle = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault()
+        if (
+          document.querySelector('[role="dialog"]:not(.gl-open)') ||
+          document.documentElement.dataset.intro === "play"
+        )
+          return
+        setOpen((value) => !value)
+      }
+    }
+    window.addEventListener("keydown", toggle)
+    return () => window.removeEventListener("keydown", toggle)
+  }, [])
+  useEffect(() => {
+    const panel = dialog.current!
+    if (!open) return
+    const previous = document.documentElement.style.overflow
+    setCopied(false)
+    panel.showModal()
     lenis?.stop()
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false)
-    }
-    window.addEventListener("keydown", onKey)
+    document.documentElement.style.overflow = "hidden"
+    if (matchMedia("(pointer:fine)").matches) input.current?.focus({ preventScroll: true })
+    else panel.querySelector("button")?.focus({ preventScroll: true })
     return () => {
+      panel.close()
+      document.documentElement.style.overflow = previous
       lenis?.start()
-      window.removeEventListener("keydown", onKey)
+      setQuery("")
+      setSelected(0)
     }
-  }, [menuOpen, lenis])
+  }, [open, lenis])
 
-  const goTo = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-      const target = document.getElementById(id)
-      if (!target) return
-      event.preventDefault()
-      setMenuOpen(false)
-      // Let the scroll lock release before moving.
-      window.setTimeout(() => {
-        if (lenis) lenis.scrollTo(target, { offset: -76, duration: reduceMotion ? 0 : 1.4 })
-        else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" })
-        window.history.replaceState(null, "", `#${id}`)
-      }, 30)
-    },
-    [lenis, reduceMotion],
-  )
+  function go(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const keyboard = event.detail === 0 || event.currentTarget.closest("dialog") !== null
+    const project = projects.findIndex((p) => "project-" + p.title === id)
+    const destination = project < 0 ? id : "work"
+    const target = document.getElementById(destination)
+    if (!target) return
+    event.preventDefault()
+    setOpen(false)
+    requestAnimationFrame(() => {
+      if (project >= 0) document.getElementById("pj-tab-" + project)?.click()
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+      const offset = id === "top" ? 0 : -82
+      if (lenis) lenis.scrollTo(target, { offset, immediate: reduce, duration: 0.85, force: true })
+      else target.scrollIntoView({ behavior: reduce ? "instant" : "smooth" })
+      history.replaceState(history.state, "", "#" + destination)
+      if (keyboard) {
+        target.tabIndex = -1
+        target.focus({ preventScroll: true })
+      }
+    })
+  }
 
-  const pillTarget = hovered ?? active
-  const pillTransition = reduceMotion
-    ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.9 }
-
-  /*
-   * Previous mobile-menu animation retained as a reference, intentionally inactive:
-   * initial={{ clipPath: "circle(0% at calc(100% - 56px) 36px)" }}
-   * animate={{ clipPath: "circle(150% at calc(100% - 56px) 36px)" }}
-   * exit={{ clipPath: "circle(0% at calc(100% - 56px) 36px)" }}
-   * transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-   */
   return (
-    <header className="sk-header">
-      <div className="sk-header__inner">
-        <a className="sk-mark" href="#top" onClick={(event) => goTo(event, "top")}>
-          {name}
-        </a>
-
-        <nav className="sk-nav" aria-label="Sections" onMouseLeave={() => setHovered(null)}>
-          <LayoutGroup id="sk-nav">
-            {links.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                data-pill={pillTarget === link.id}
-                aria-current={active === link.id ? "true" : undefined}
-                onClick={(event) => goTo(event, link.id)}
-                onMouseEnter={() => setHovered(link.id)}
-                onFocus={() => setHovered(link.id)}
-                onBlur={() => setHovered(null)}
-              >
-                {pillTarget === link.id ? (
-                  <motion.span layoutId="sk-nav-pill" className="sk-nav__pill" transition={pillTransition} />
-                ) : null}
-                <span>{link.label}</span>
-              </a>
-            ))}
-          </LayoutGroup>
-        </nav>
-
-        <div className="sk-header__actions">
-          {/* Dark theme retired; the site is light only. <ThemeToggle /> */}
-          <a className="sk-resume-link" href={resumeHref} target="_blank" rel="noreferrer">
-            Résumé
+    <>
+      <header className={`sk-header ${styles.header}`}>
+        <div className={styles.bar}>
+          <a
+            className={styles.home}
+            href="#top"
+            aria-label={name + ", home"}
+            onClick={(event) => go(event, "top")}
+          >
+            <img width="38" height="38" alt="" src={publicUrl("/favicon.svg")} />
+            <span>{name}</span>
           </a>
-          <button
-            type="button"
-            className="sk-menu-button"
-            aria-expanded={menuOpen}
-            aria-controls="sk-sheet"
-            onClick={() => setMenuOpen(true)}
-          >
-            Menu
-          </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            id="sk-sheet"
-            className="sk-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }}
-
-          >
-            <div className="sk-sheet__top">
-              <a className="sk-mark" href="#top" onClick={(event) => goTo(event, "top")}>
-                {name}
-              </a>
-              <button type="button" className="sk-menu-button" onClick={() => setMenuOpen(false)}>
-                Close
-              </button>
-            </div>
-            <nav className="sk-sheet__links" aria-label="Sections">
-              {links.map((link) => (
-                <a key={link.id} href={`#${link.id}`} onClick={(event) => goTo(event, link.id)}>
-                  {link.label}
+          <nav className={styles.primary} aria-label="Main">
+            {links
+              .filter((l) => mainLinks.includes(l.id))
+              .map((l) => (
+                <a
+                  key={l.id}
+                  href={"#" + l.id}
+                  onClick={(e) => go(e, l.id)}
+                  aria-current={active === l.id ? "location" : undefined}
+                >
+                  {l.label}
                 </a>
               ))}
-            </nav>
-            <p className="sk-sheet__foot">
-              <a href={resumeHref} target="_blank" rel="noreferrer">
-                Résumé (PDF)
+          </nav>
+          <div className={styles.actions}>
+            <button
+              className={styles.trigger}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-controls="site-index"
+              aria-keyshortcuts="Control+k Meta+k"
+              data-current={active !== "top" && highlighted === "index"}
+              onClick={() => setOpen(true)}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                {[0, 1, 2, 3].map((i) => (
+                  <rect
+                    key={i}
+                    x={(i % 2) * 9 + 1}
+                    y={Math.floor(i / 2) * 9 + 1}
+                    width="5"
+                    height="5"
+                    rx="1.6"
+                  />
+                ))}
+              </svg>
+              Menu <kbd>{shortcut}</kbd>
+            </button>
+            <a className={styles.resume} href={resumeHref} target="_blank" rel="noreferrer">
+              Résumé <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <dialog
+        id="site-index"
+        ref={dialog}
+        aria-label="Portfolio menu"
+        className={styles.panel}
+        data-lenis-prevent=""
+        onCancel={(e) => {
+          e.preventDefault()
+          setOpen(false)
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false)
+        }}
+      >
+        <div className={styles.sheet}>
+          <div className={styles.search}>
+            <svg
+              aria-hidden="true"
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15L22 22" />
+            </svg>
+            <input
+              type="text"
+              inputMode="search"
+              ref={input}
+              aria-label="Find a section"
+              placeholder="Find a section or project"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setSelected(0)
+                list.current?.scrollTo(0, 0)
+              }}
+              onKeyDown={(e) => {
+                if (!results.length) return
+                if (e.key === "Enter") {
+                  e.preventDefault()
+                  list.current?.querySelectorAll("a")[selected]?.click()
+                }
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault()
+                  const next =
+                    (selected + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length
+                  setSelected(next)
+                  list.current?.querySelectorAll("a")[next]?.scrollIntoView({ block: "nearest" })
+                }
+              }}
+            />
+            <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </div>
+          <nav className={styles.directory} ref={list} aria-label="All sections">
+            {results.map(({ id, label }, i) => (
+              <a
+                key={id}
+                href={"#" + (id.startsWith("project-") ? "work" : id)}
+                aria-current={active === id ? "location" : undefined}
+                data-selected={selected === i}
+                onFocus={() => setSelected(i)}
+                onMouseEnter={() => setSelected(i)}
+                onClick={(e) => go(e, id)}
+              >
+                <small>
+                  {id.startsWith("project-")
+                    ? "↳"
+                    : String(all.findIndex((item) => item.id === id)).padStart(2, "0")}
+                </small>
+                {label}
+                <span aria-hidden="true">↗</span>
               </a>
-              {email ? (
-                <>
-                  {" · "}
-                  <a href={`mailto:${email}`}>{email}</a>
-                </>
-              ) : null}
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </header>
+            ))}
+            {!results.length && <p role="status">No matches. Try “Apache” or “SemBind”.</p>}
+          </nav>
+          <div className={styles.shortcuts}>
+            {email && (
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(email)
+                    setCopied(true)
+                  } catch {
+                    window.location.href = "mailto:" + email
+                  }
+                }}
+              >
+                {copied ? "Copied ✓" : "Copy email"}
+              </button>
+            )}
+            {github && (
+              <a href={github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            )}
+            {linkedin && (
+              <a href={linkedin} target="_blank" rel="noreferrer">
+                LinkedIn ↗
+              </a>
+            )}
+            <a href={resumeHref} target="_blank" rel="noreferrer">
+              Résumé ↗
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </>
   )
 }

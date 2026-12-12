@@ -1,50 +1,36 @@
 "use client"
 
-import { Reveal } from "./Reveal"
 import { useLiveGithub } from "./useLiveGithub"
 
 type Props = { merged: number | null; orgs: number | null; projectCount: number }
 
-/**
- * A quick read for someone with thirty seconds: one plain-language sentence, then four proof points that each
- * jump to the section that backs them up. Numbers come from the same upstream index as the hero.
- */
 export function Glance({ merged: builtMerged, orgs: builtOrgs, projectCount }: Props) {
   const live = useLiveGithub()
   const merged = live ? live.upstream.mergedCount : builtMerged
   const orgs = live ? live.upstream.projectCount : builtOrgs
   const tiles = [
-    merged !== null && orgs !== null
-      ? { n: String(merged), t: "pull requests merged upstream", s: `across ${orgs} projects`, href: "#open-source" }
-      : null,
-    { n: "1", t: "first-author research paper on protecting speech audio", s: "submitted, not yet published", href: "#research" },
-    { n: String(projectCount), t: "projects I am building or have shipped", s: "code and demos", href: "#work" },
-    { n: "3", t: "coding platforms where I practise: LeetCode, Codeforces and HackerRank", s: "profiles and ratings inside", href: "#profiles" },
-  ].filter((x): x is { n: string; t: string; s: string; href: string } => x !== null)
-
+    { n: String(projectCount), label: "Projects", hint: "Source & demos", href: "#work" },
+    { n: "1", label: "First-author paper", hint: "SemBind · submitted", href: "#research" },
+    {
+      n: merged === null ? "↗" : String(merged),
+      label: "Merged PRs",
+      hint: orgs === null ? "Open source" : `Across ${orgs} projects`,
+      href: "#open-source",
+    },
+    { n: "3", label: "Coding profiles", hint: "Contests & ratings", href: "#profiles" },
+  ]
   return (
-    <section className="gl-glance" aria-labelledby="glance-title">
-      <div className="sk-wrap">
-        <Reveal>
-          <p className="sk-eyebrow" id="glance-title">At a glance</p>
-          <p className="gl-glance__plain">
-            I split my time between building tools, contributing upstream and studying how speech recognition responds to watermarks.
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <ul className="gl-glance__grid">
-            {tiles.map((x) => (
-              <li key={x.href}>
-                <a href={x.href} className="gl-glance__tile gl-magnet">
-                  <strong>{x.n}</strong>
-                  <span>{x.t}</span>
-                  <em>{x.s} <b aria-hidden="true">↓</b></em>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-    </section>
+    <nav className="highlights" aria-label="Portfolio highlights">
+      {tiles.map((tile) => (
+        <a key={tile.href} href={tile.href}>
+          <strong>{tile.n}</strong>
+          <span>
+            {tile.label}
+            <small>{tile.hint}</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
   )
 }

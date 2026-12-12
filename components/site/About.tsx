@@ -20,37 +20,9 @@ export function About({ location }: { location: string | null }) {
         <div className="sk-about">
           <Reveal>
             <div className="sk-prose gl-about-prose">
-              {/* Previous About copy retained for reference:
-<p>
-                I&apos;m a third-year B.Tech student in Computer Science and Engineering at SRM University AP. Most of what
-                I know, I learned by building something and then finding out what broke.
-              </p>
-              <p>
-                That has meant shipping web projects, sending fixes and tests to open-source codebases I didn&apos;t
-                write, debugging infrastructure, and turning a research idea about speech watermarking into code that I
-                could measure.
-              </p>
-              <p>
-                I like backend and platform work: clear service boundaries, honest error handling, and systems that are
-                easy for the next person to read. I&apos;m looking for internships and full-time roles where I can keep
-                doing that with a strong team.
-              </p>
-              */}
-              <p>
-                I&apos;m a third-year B.Tech student in Computer Science and Engineering at SRM University AP. I learn
-                by building software, reading code written by other people, and working out why a system behaves the
-                way it does.
-              </p>
-              <p>
-                My work so far spans backend services and developer tools, full-stack applications, upstream open-source
-                contributions, and a research project on speech watermarking. I like going beyond a working demo:
-                understanding the data flow, testing edge cases, and being clear about what the results do and do not show.
-              </p>
-              <p>
-                I&apos;m especially interested in backend and platform engineering: service boundaries, APIs, databases,
-                testing, reliability, and code that another engineer can maintain. I&apos;m looking for software
-                engineering internships where I can learn from experienced engineers and contribute useful work.
-              </p>
+              <p>I’m Sanjeev, a computer science student in Amaravati. Building CommitHub started with a question I had while using GitHub. When two people review the same branch, how do their screens stay in sync?</p>
+              <p>Working on Apache Camel K gave me a different kind of puzzle. A write can reach Kubernetes and still return an error. I wrote a regression test for that case and worked on how to restore the previous deployment.</p>
+              <p>I’m looking for a backend or platform engineering internship where I can keep working on problems like these.</p>
             </div>
           </Reveal>
 
@@ -82,20 +54,6 @@ export function About({ location }: { location: string | null }) {
           </Reveal>
         </div>
 
-        {/* Working habits, taken from the copy above and laid out as a scannable row. */}
-        <ol className="gl-habits">
-          {[
-            ["Read the code", "Other people's codebases teach faster than tutorials. I read before I change."],
-            ["Test the edges", "A demo that works once is not done. I look for the input that breaks it."],
-            ["Say what it shows", "Results get reported with their limits, not rounded up."],
-          ].map(([title, body], i) => (
-            <li key={title} className="gl-habit">
-              <span className="gl-habit__n">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )

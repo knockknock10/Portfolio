@@ -21,10 +21,10 @@ export function Experience({ internships }: { internships: Internship[] }) {
           <div className="sk-head">
             <div>
               <p className="sk-eyebrow">Experience</p>
-              <h2 className="sk-h2" id="experience-title">Work I&apos;ve done</h2>
+              <h2 className="sk-h2" id="experience-title">Where I’ve worked</h2>
             </div>
             <p className="sk-lede">
-              A few things I've worked on outside my own projects.
+              From a coding coach at CCC Digital to planning campus initiatives at SRM AP.
             </p>
           </div>
         </Reveal>

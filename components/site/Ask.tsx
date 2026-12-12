@@ -33,7 +33,7 @@ export function Ask() {
           <div className="gl-ask__head">
             <p className="sk-eyebrow">Ask</p>
             <h2 id="ask-title">Ask me anything</h2>
-            <p>Type a question about my work, research or background. Answers come from what is on this site, so you can always check them.</p>
+            <p>Ask about my projects, research or availability. Answers come from this portfolio.</p>
           </div>
           <div className="gl-ask__main">
             <div className="gl-ask__log" role="log" aria-live="polite">
