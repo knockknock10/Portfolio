@@ -8,6 +8,7 @@ import { useLenis } from "@/components/SmoothScrollProvider"
 
 type Line = { kind: "in" | "out" | "dim"; text: string }
 type Props = {
+  navigate?:(id:string)=>void
   email: string | null
   github: string | null
   resumeHref: string
@@ -23,7 +24,7 @@ const BOOT: Line[] = [
   { kind: "dim", text: "try: whoami · projects · stats · goto work" },
 ]
 
-export function Terminal({ email, github, resumeHref, snapshot }: Props) {
+export function Terminal({ email, github, resumeHref, snapshot, navigate }: Props) {
   const live = useLiveGithub()
   const lenis = useLenis()
   const [lines, setLines] = useState<Line[]>(BOOT)
@@ -76,7 +77,7 @@ export function Terminal({ email, github, resumeHref, snapshot }: Props) {
         res = out(["Sanjeev Kumar", "Third-year B.Tech, Computer Science and Engineering, SRM University AP.", "Backend services, open-source contributions, speech-watermarking research."])
         break
       case "projects":
-        res = out([...PROJECTS.map((p, i) => `${String(i + 1).padStart(2, "0")}  ${p}`), "→ goto work  to open the workbench"])
+        res = out([...PROJECTS.map((p, i) => `${String(i + 1).padStart(2, "0")}  ${p}`), "→ goto work  to explore Times Square"])
         break
       case "stack":
         res = out(STACK)
@@ -94,6 +95,7 @@ export function Terminal({ email, github, resumeHref, snapshot }: Props) {
       case "goto": {
         const id = SECTIONS.find((s) => s === arg || s.replace("-", " ") === arg)
         if (!id) { res = out(`Unknown section. Try: ${SECTIONS.join(", ")}`); break }
+        if(navigate){ navigate(id);return }
         const el = document.getElementById(id)
         if (el) { if (lenis) lenis.scrollTo(el, { offset: -20 }); else el.scrollIntoView({ behavior: "smooth" }) }
         res = out(`Scrolling to ${id}…`)

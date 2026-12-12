@@ -7,7 +7,7 @@ import { useLenis } from "@/components/SmoothScrollProvider"
 type Turn = { q: string; hit: AskEntry | null }
 
 /** A small question box. Answers come only from facts already on this site, not from a language model. */
-export function Ask() {
+export function Ask({navigate}:{navigate?:(id:string)=>void}={}) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [value, setValue] = useState("")
   const lenis = useLenis()
@@ -19,6 +19,7 @@ export function Ask() {
     setValue("")
   }
   const jump = (id: string) => {
+    if (navigate) return navigate(id)
     const el = document.getElementById(id)
     if (!el) return
     if (lenis) lenis.scrollTo(el, { offset: -20 })
