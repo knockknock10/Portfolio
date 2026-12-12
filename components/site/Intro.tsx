@@ -24,7 +24,7 @@ export function Intro() {
       document.documentElement.dataset.intro = "done"
       document.documentElement.style.overflow = ""
       setActive(false)
-    }, 950)
+    }, 620)
   }, [])
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function Intro() {
       setTime(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }))
     clock()
 
-    const duration = 1850
+    const duration = 1150
     const startedAt = performance.now()
     let frame = 0
     let hold = 0
@@ -46,7 +46,7 @@ export function Intro() {
       const eased = 1 - Math.pow(1 - t, 3)
       setPercent(Math.round(eased * 100))
       if (t < 1) frame = requestAnimationFrame(tick)
-      else hold = window.setTimeout(finish, 160)
+      else hold = window.setTimeout(finish, 60)
     }
     frame = requestAnimationFrame(tick)
     buttonRef.current?.focus({ preventScroll: true })

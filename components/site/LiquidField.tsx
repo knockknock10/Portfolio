@@ -1,16 +1,13 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { createSurface } from "./surface"
 import { publicUrl } from "@/lib/public-url"
 
 const texture = publicUrl("/images/tide.webp")
 
 export function LiquidField() {
-  return (
-    <div className="lq-field" aria-hidden="true">
-      <img src={texture} alt="" fetchPriority="high" />
-    </div>
-  )
+  return <div className="lq-field" aria-hidden="true" />
 }
 
 // One triangle covers the viewport. UVs run from the top left, like pointer coordinates.
@@ -25,27 +22,33 @@ void main(){
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv;
-uniform sampler2D tide;
-uniform float clock, aspect;
+uniform sampler2D tide, surfaceMap;
+uniform float clock;
 uniform vec2 pointer;
-uniform vec3 drop;
 out vec4 color;
 void main(){
-  vec2 stretch = vec2(aspect,1.);
-  vec2 d = (uv-pointer)*stretch;
-  vec2 wake = (uv-drop.xy)*stretch;
-  float r = length(wake);
-  float wave = r - drop.z*.44;
-  float ring = sin(wave*85.)*exp(-wave*wave*95.-drop.z*1.7);
-  vec2 bend = vec2(sin(uv.y*7.+clock*.53+uv.x*3.), cos(uv.x*6.-clock*.41+uv.y*5.));
-  bend += .6*vec2(cos(uv.x*4.-clock*.33),sin(uv.y*7.+clock*.47));
-  vec2 flow = bend*.014 - .22*d*exp(-dot(d,d)*19.)/stretch;
-  flow += .042*ring*wake/(.02+r)/stretch;
-  vec2 p = .035+.93*uv+flow;
-  vec3 glass = texture(tide,p).rgb;
-  glass.r = texture(tide,p+flow*.055).r;
-  glass.b = texture(tide,p-flow*.055).b;
-  color = vec4(glass + .15*max(0.,ring),1.);
+  vec2 slope = texture(surfaceMap,uv).rg-vec2(128./255.);
+  vec3 normal = normalize(vec3(slope*1.9,1.));
+  vec2 delta = (pointer-uv)*vec2(1.78,1.);
+  vec3 light = normalize(vec3(delta, .32));
+  vec3 halfVector = normalize(light+vec3(.0,.0,1.));
+  float shine = pow(max(0.,dot(normal,halfVector)),44.);
+  float pool = smoothstep(.735,.85,uv.y);
+  float distanceToBase=length((uv-vec2(.697,.83))*vec2(1.,3.8));
+  float swell = sin(distanceToBase*83.-clock*3.)*exp(-distanceToBase*2.8);
+  vec2 refraction=normal.xy*vec2(.042,.068);
+  refraction.y+=pool*.014*swell;
+  vec2 p=uv+refraction;
+  vec3 glass=texture(tide,p).rgb;
+  glass.r=texture(tide,p+.045*refraction).r;
+  glass.b=texture(tide,p-.045*refraction).b;
+  float rim=smoothstep(.15,.75,glass.g);
+  float sweep=.5+.5*sin(clock*1.55+uv.x*11.-uv.y*8.);
+  vec3 gold=vec3(1.,.78,.54);
+  glass*=.96+.09*sweep+.22*normal.x;
+  glass+=gold*(.34*shine*rim+.07*shine+.12*rim*sweep*sweep+.035*swell*pool);
+  glass+=gold*min(.18,1.4*dot(slope,slope));
+  color=vec4(glass,1.);
 }`
 
 function runTide(canvas: HTMLCanvasElement, image: HTMLImageElement) {
@@ -73,46 +76,81 @@ function runTide(canvas: HTMLCanvasElement, image: HTMLImageElement) {
   }
   gl.useProgram(program)
   const map = gl.createTexture()
+  gl.activeTexture(gl.TEXTURE0)
   gl.bindTexture(gl.TEXTURE_2D, map)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image)
+  const surface = createSurface()
+  const waves = gl.createTexture()
+  gl.activeTexture(gl.TEXTURE1)
+  gl.bindTexture(gl.TEXTURE_2D, waves)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RG8,
+    surface.width,
+    surface.height,
+    0,
+    gl.RG,
+    gl.UNSIGNED_BYTE,
+    null,
+  )
+  gl.uniform1i(gl.getUniformLocation(program, "surfaceMap"), 1)
   const clock = gl.getUniformLocation(program, "clock")
-  const aspect = gl.getUniformLocation(program, "aspect")
   const pointer = gl.getUniformLocation(program, "pointer")
-  const drop = gl.getUniformLocation(program, "drop")
   const hero = canvas.parentElement!
-  let x = 0.6,
-    y = 0.4,
+  let x = 0.7,
+    y = 0.35,
     tx = x,
-    ty = y,
-    sx = 0,
-    sy = 0,
-    start = -5000
+    ty = y
+  let impulse = 0,
+    nextDrop = 0.4
   let frame = 0,
     last = 0,
     visible = false,
     time = 0
   const move = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect()
-    tx = (event.clientX - box.left) / box.width
-    ty = (event.clientY - box.top) / box.height
-    if (event.type === "pointerdown") {
-      sx = tx
-      sy = ty
-      start = performance.now()
-    }
+    const u = (event.clientX - box.left) / box.width
+    const v = (event.clientY - box.top) / box.height
+    const distance = Math.hypot(u - tx, v - ty)
+    tx = u
+    ty = v
+    impulse = Math.max(impulse, event.type === "pointerdown" ? 1.45 : Math.min(0.22, distance * 6))
   }
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw)
     if (now - last < 32) return
     time += Math.min(60, now - last) * 0.001
     last = now
-    x += (tx - x) * 0.14
-    y += (ty - y) * 0.14
+    x += (tx - x) * 0.18
+    y += (ty - y) * 0.18
+    if (impulse > 0) {
+      surface.disturb(tx, ty, impulse)
+      impulse = 0
+    }
+    if (time > nextDrop) {
+      surface.disturb(0.69 + 0.12 * Math.sin(time * 3), 0.83, 0.54)
+      nextDrop = time + 2.7
+    }
+    surface.step()
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      0,
+      0,
+      0,
+      surface.width,
+      surface.height,
+      gl.RG,
+      gl.UNSIGNED_BYTE,
+      surface.step(),
+    )
     gl.uniform2f(pointer, x, y)
-    gl.uniform3f(drop, sx, sy, Math.min(5, (now - start) * 0.001))
     gl.uniform1f(clock, time)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     canvas.hidden = false
@@ -133,7 +171,6 @@ function runTide(canvas: HTMLCanvasElement, image: HTMLImageElement) {
     canvas.width = Math.round(width * scale)
     canvas.height = Math.round(height * scale)
     gl.viewport(0, 0, canvas.width, canvas.height)
-    gl.uniform1f(aspect, width / height)
   })
   resize.observe(hero)
   const lost = () => {
@@ -152,15 +189,17 @@ function runTide(canvas: HTMLCanvasElement, image: HTMLImageElement) {
     hero.removeEventListener("pointermove", move)
     hero.removeEventListener("pointerdown", move)
     document.removeEventListener("visibilitychange", sync)
+    gl.deleteTexture(waves)
     gl.deleteTexture(map)
     gl.deleteProgram(program)
   }
 }
 
-export function Tide() {
+export function Tide({ paused = false }: { paused?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const image = useRef<HTMLImageElement>(null)
   useEffect(() => {
+    if (paused) return
     const still = image.current!
     const layer = canvas.current!
     const reduce = matchMedia(
@@ -180,11 +219,11 @@ export function Tide() {
       reduce.removeEventListener("change", update)
       still.removeEventListener("load", update)
     }
-  }, [])
+  }, [paused])
   return (
-    <>
+    <div className="tide-stage" aria-hidden="true">
       <img className="tide" ref={image} src={texture} fetchPriority="high" alt="" />
       <canvas className="tide" ref={canvas} aria-hidden="true" hidden />
-    </>
+    </div>
   )
 }

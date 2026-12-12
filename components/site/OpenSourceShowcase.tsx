@@ -2,6 +2,7 @@
 
 import { useMemo } from "react"
 import type { UpstreamSummary } from "@/lib/upstream.server"
+import { Rollback } from "./Rollback"
 import { CountUp } from "./CountUp"
 import { OrgLogo } from "./OrgLogo"
 import { useLiveGithub } from "./useLiveGithub"
@@ -33,11 +34,13 @@ export function OpenSourceShowcase({ data: snapshot, profileUrl }: { data: Upstr
           <div>
             <p className="sk-eyebrow">Apache Camel K · Deployment rollback</p>
             <h3>Recovering from a partial deployment</h3>
-            <p>I saved the previous state of Kubernetes resources before deployment. When a write fails, Camel K can work backwards, removing new resources and restoring the ones that were already there.</p>
-            <p>The regression test simulates an error after a write has persisted. That’s the case where simply stopping would leave the deployment half updated.</p>
+            <p>Kubernetes can save a change and still return an error. I added a rollback path to Camel K that restores existing resources and removes new ones in reverse order.</p>
+            <p>My regression test checks that the old Deployment comes back and that garbage collection never runs after the failure.</p>
             <a className="gl-btn gl-btn--solid" href="https://github.com/apache/camel-k/pull/6997" target="_blank" rel="noreferrer">Review the patch #6997 ↗</a>
           </div>
-          <div className="merge-others">
+          <Rollback />
+        </article>
+        <div className="merge-others">
             <a href="https://github.com/kestra-io/plugin-jdbc/pull/1147" target="_blank" rel="noreferrer">
               <span>Kestra · #1147 ↗</span><strong>Progress OpenEdge support</strong>
               <p>Queries, polling triggers and conversions for database time values.</p>
@@ -46,8 +49,7 @@ export function OpenSourceShowcase({ data: snapshot, profileUrl }: { data: Upstr
               <span>Jenkins · #891 ↗</span><strong>Quieter coverage reports</strong>
               <p>An option to hide routine messages while keeping errors and quality gate results visible.</p>
             </a>
-          </div>
-        </article>
+        </div>
         {data.available ? (
           <>
             <div className="gl-oss__stats gl-pane fx-zoom">

@@ -43,7 +43,7 @@ export function ProjectDiagram({ project }: { project: Project }) {
       <svg viewBox="0 0 350 162" aria-hidden="true">
         <path
           d={diagram.path}
-          stroke="#9dc4ff"
+          stroke="#e2b880"
           strokeWidth="2"
           strokeDasharray={project.title === "ConvergenceGuard" ? "5 5" : undefined}
           fill="none"
@@ -52,8 +52,8 @@ export function ProjectDiagram({ project }: { project: Project }) {
           <g key={x} transform={`translate(${x} ${y})`}>
             <circle
               r={i === selected ? 22 : 14}
-              fill={i === selected ? "#497dfe" : "#203562"}
-              stroke="#bad9ff"
+              fill={i === selected ? "#b57a36" : "#36312d"}
+              stroke="#fed497"
             />
             <circle r="5" fill="white" />
             <text y="43" textAnchor="middle" fill="white" fontSize="15">

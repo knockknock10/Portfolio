@@ -1,86 +1,117 @@
 "use client"
 
+import { useState } from "react"
 import { publicUrl } from "@/lib/public-url"
-
 import type { Photo } from "@/lib/gallery"
 import { Tide } from "./LiquidField"
 import { PortraitBook } from "./PortraitBook"
-import { ArrowRight, Download, GitHub, LinkedIn, Code } from "./icons"
+import { ArrowRight, GitHub, LinkedIn, Code } from "./icons"
+import styles from "./Hero.module.css"
 
 type HeroProps = {
   photos: Photo[]
   email: string | null
-  resumeHref: string
   github: string | null
   linkedin: string | null
   leetcode: string | null
 }
 
-export function Hero({ photos, email, resumeHref, github, linkedin, leetcode }: HeroProps) {
+export function Hero({ photos, email, github, linkedin, leetcode }: HeroProps) {
+  const [album, setAlbum] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const portrait = publicUrl("/images/sanjeev-portrait.webp")
   return (
-    <section className="sk-hero" id="top" aria-labelledby="hero-title">
-      <Tide />
-      <div className="sk-wrap">
-        <div className="sk-hero__grid">
-          <div>
-            <p className="sk-hero__kicker">Software engineer &nbsp; / &nbsp; Amaravati, India</p>
-            <h1 id="hero-title" aria-label="Sanjeev Kumar">
-              {["Sanjeev", "Kumar"].map((word, line) => (
-                <span key={word} aria-hidden="true" className="gl-letters">
-                  {[...word].map((letter, index) => (
-                    <i key={index} style={{ "--i": index + line * 7 } as React.CSSProperties}>
-                      {letter}
-                    </i>
-                  ))}
-                </span>
-              ))}
-            </h1>
-            <p className="sk-hero__lede">
-              I build backend systems and developer tools. I added deployment rollback to{" "}
-              <a href="https://github.com/apache/camel-k/pull/6997">Apache Camel K</a>.
-            </p>
-            <p className="sk-hero__status">Open to software engineering internships.</p>
-
-            <div className="sk-hero__actions">
-              <a className="sk-btn sk-btn--solid" href="#work" data-magnetic>
-                See my work <ArrowRight />
-              </a>
-              <a
-                className="sk-btn"
-                href={resumeHref}
-                target="_blank"
-                rel="noreferrer"
-                data-magnetic
+    <section
+      className={`sk-hero ${styles.hero}`}
+      id="top"
+      aria-labelledby="hero-title"
+      data-album={album}
+    >
+      <div className={styles.scene}>
+        <Tide paused={paused || album} />
+        <div className={styles.book} id="photo-book" hidden={!album}>
+          <PortraitBook photos={photos} portrait={portrait} />
+        </div>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            aria-controls="photo-book"
+            aria-expanded={album}
+            onClick={() => setAlbum(!album)}
+          >
+            {album ? (
+              <>
+                <span aria-hidden="true">✕</span> Close photos
+              </>
+            ) : (
+              <>
+                <span className={styles.avatar}>
+                  <img alt="" src={portrait} />
+                </span>{" "}
+                My photos
+              </>
+            )}
+          </button>
+          {!album && (
+            <button
+              className={styles.pause}
+              type="button"
+              aria-label={paused ? "Play water motion" : "Pause water motion"}
+              onClick={() => setPaused(!paused)}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                width="18"
+                height="18"
+                fill="currentColor"
               >
-                Résumé <Download />
-              </a>
-              {email ? (
-                <a className="sk-btn" href={`mailto:${email}`} data-magnetic>
-                  Email me
-                </a>
-              ) : null}
-            </div>
-
-            <div className="sk-hero__links">
-              {github ? (
-                <a href={github} target="_blank" rel="noreferrer">
-                  <GitHub /> GitHub
-                </a>
-              ) : null}
-              {linkedin ? (
-                <a href={linkedin} target="_blank" rel="noreferrer">
-                  <LinkedIn /> LinkedIn
-                </a>
-              ) : null}
-              {leetcode ? (
-                <a href={leetcode} target="_blank" rel="noreferrer">
-                  <Code /> LeetCode
-                </a>
-              ) : null}
-            </div>
-          </div>
-
-          <PortraitBook photos={photos} portrait={publicUrl("/images/sanjeev-portrait.webp")} />
+                <path d={paused ? "M5 3L17 10 5 17Z" : "M5 4H8V16H5ZM12 4H15V16H12Z"} />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+      <div className={`sk-wrap ${styles.copy}`}>
+        <p className={styles.kicker}>
+          Software engineer <span /> Amaravati, India
+        </p>
+        <h1 id="hero-title">
+          Sanjeev <em>Kumar</em>
+        </h1>
+        <p className={styles.intro}>
+          I build backend systems and developer tools. I added deployment rollback to{" "}
+          <a href="#open-source">Apache Camel K&nbsp;↘</a>
+        </p>
+        <div className={styles.actions}>
+          <a href="#work" data-magnetic>
+            Explore work <ArrowRight />
+          </a>
+          {email && (
+            <a href={`mailto:${email}`} data-magnetic>
+              Email me <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        <div className={styles.socials}>
+          {github && (
+            <a href={github} target="_blank" rel="noreferrer">
+              <GitHub />
+              GitHub
+            </a>
+          )}
+          {linkedin && (
+            <a href={linkedin} target="_blank" rel="noreferrer">
+              <LinkedIn />
+              LinkedIn
+            </a>
+          )}
+          {leetcode && (
+            <a href={leetcode} target="_blank" rel="noreferrer">
+              <Code />
+              LeetCode
+            </a>
+          )}
         </div>
       </div>
     </section>

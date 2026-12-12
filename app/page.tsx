@@ -24,11 +24,9 @@ import { ProjectShowcase } from "@/components/site/ProjectShowcase"
 import { Terminal } from "@/components/site/Terminal"
 import { Ask } from "@/components/site/Ask"
 
-import { LetterField } from "@/components/site/LetterField"
 import { PortraitDepth } from "@/components/site/PortraitDepth"
 import { DepthCards } from "@/components/site/DepthCards"
 import { Statement } from "@/components/site/Statement"
-import { AmbientTone } from "@/components/site/AmbientTone"
 // import { CursorLens } from "@/components/site/CursorLens" // Preserved, intentionally inactive: no pointer-following cursor effect.
 import { Certificates, type CertificateView } from "@/components/site/Certificates"
 import { SkillsGlass } from "@/components/site/SkillsGlass"
@@ -161,16 +159,15 @@ export default async function HomePage() {
       {/* <Scramble /> */}
       <Liquid />
 
-      <LetterField />
       <PortraitDepth />
       <DepthCards />
-      <AmbientTone />
       {/* <CursorLens /> Preserved but disabled: no pointer-following lens. */}
       <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} github={github} linkedin={linkedin} />
       <Premium />
       <main id="main-content" tabIndex={-1}>
-        <Hero photos={photos} email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} />
-        <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} />
+        <Hero photos={photos} email={email} github={github} linkedin={linkedin} leetcode={leetcode} />
+        <div className="waterline"><p>Open to software engineering internships</p>
+        <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} /></div>
         {/* Previous workbench kept for reference, replaced by the scroll showcase:
         <Work repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} /> */}
         <ProjectShowcase repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} />

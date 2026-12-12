@@ -1,0 +1,365 @@
+.hero:global(#top) {
+  --champagne: #f9d8a8;
+  --accent: var(--champagne);
+  --ink: #fffaf3;
+  --rim: inset 0 1px 1px #ffffff50, inset 0 -1px 1px #ffffff16, 0 5px 20px #0002;
+  background: #0a0a0c;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(680px, 100svh, 920px);
+  padding: 112px var(--gutter) 58px;
+  overflow: clip;
+}
+.hero ::selection {
+  color: #171414;
+  background: var(--champagne);
+}
+.scene {
+  position: absolute;
+  inset: 72px 0 0;
+  max-width: 1500px;
+  margin: auto;
+}
+.scene :global(.tide-stage) {
+  position: absolute;
+  width: min(100%, 158svh);
+  min-width: min(1050px, 100%);
+  aspect-ratio: 1672/941;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  mask-image:
+    linear-gradient(90deg, transparent 12%, black 48%, black 99%, transparent),
+    linear-gradient(transparent, black 6%, black 90%, transparent);
+  mask-composite: intersect;
+  transition: opacity 0.46s;
+}
+.scene :global(.tide) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero[data-album="true"] :global(.tide-stage) {
+  opacity: 0.14;
+}
+.scene [hidden] {
+  display: none;
+}
+.copy {
+  width: 100%;
+  position: relative;
+  pointer-events: none;
+}
+.copy :is(p, a, h1) {
+  pointer-events: auto;
+  width: fit-content;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 12px/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+  color: #dcd6cb;
+}
+.kicker span {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, #f5ce90, #e4d0b54f);
+}
+.hero:global(#top) h1 {
+  margin: 0.22em 0 0.23em -0.044em;
+  color: inherit;
+  font-size: clamp(90px, min(10.65vw, 17svh), 155px);
+  line-height: 0.91;
+  font-weight: 490;
+  letter-spacing: -0.065em;
+}
+.hero h1 em {
+  display: block;
+  padding: 0 0.15em 0 0.05em;
+  font: italic 1.07em/0.94 var(--font-display);
+  letter-spacing: -0.066em;
+  color: var(--champagne);
+}
+@supports (background-clip: text) {
+  .hero h1 em {
+    background: linear-gradient(
+      117deg,
+      #fff4dd 5%,
+      #d8aa78 27%,
+      #fff4de 44%,
+      #f5c990 59%,
+      #ffe9bf 88%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+}
+.intro {
+  max-width: min(39ch, 42vw);
+  text-wrap: pretty;
+  font-size: clamp(18px, 1.52vw, 22px);
+  line-height: 1.5;
+  color: #d0ceca;
+  letter-spacing: -0.012em;
+}
+.intro a {
+  color: #ffdfb2;
+  white-space: nowrap;
+  border-bottom: 1px solid #ffdda76b;
+}
+.intro a:hover {
+  border-color: currentColor;
+}
+.actions,
+.socials,
+.socials a,
+.actions a,
+.controls,
+.controls button {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  gap: 12px;
+  margin: 28px 0 24px;
+}
+.controls button,
+.actions a {
+  border: 1px solid #ffffff26;
+  border-radius: 99px;
+  background: linear-gradient(145deg, #ffffff21, #ffffff08 65%, #ffffff14);
+  box-shadow: var(--rim);
+  color: inherit;
+  cursor: pointer;
+  font: 500 16px/1 var(--font);
+  gap: 14px;
+  padding: 0 23px;
+  min-height: 51px;
+  -webkit-backdrop-filter: blur(17px) saturate(1.4);
+  backdrop-filter: blur(17px) saturate(1.4);
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s;
+}
+.actions a:first-child {
+  color: #1f1913;
+  background: linear-gradient(154deg, #fff7e6, #f6d8ae 68%, #ebbc84);
+  box-shadow:
+    inset 0 2px 2px #ffffffab,
+    inset 0 -2px 3px #8f5a2b55,
+    0 5px 24px #f9ba6524;
+  font-weight: 600;
+}
+.actions a:first-child:hover {
+  background: #fff6e5;
+  box-shadow: 0 4px 30px #ffc47c45;
+}
+.actions svg {
+  width: 19px;
+  height: 19px;
+  transform: rotate(90deg);
+}
+.actions a span {
+  font-size: 20px;
+}
+.actions a:nth-child(2):hover,
+.controls button:hover {
+  background-color: #ffffff23;
+}
+.socials {
+  gap: 24px;
+  color: #c7c5c3;
+  font-size: 15px;
+}
+.socials a {
+  gap: 8px;
+}
+.socials svg {
+  width: 18px;
+  height: 18px;
+}
+.socials a:hover {
+  color: var(--champagne);
+}
+.controls {
+  position: absolute;
+  right: max(5%, (100% - 1160px)/2);
+  bottom: 24px;
+  gap: 8px;
+}
+.controls button {
+  gap: 9px;
+  background-color: #17161996;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 15px 0 7px;
+}
+.controls button[aria-expanded="true"] {
+  padding: 0 16px;
+}
+.controls .pause {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.35);
+  transform-origin: 50% 38%;
+}
+.book {
+  position: absolute;
+  right: 5%;
+  top: 0;
+  bottom: 78px;
+  width: 43%;
+  display: grid;
+  place-items: center;
+}
+.book :global(.album) {
+  --ink: #211d19;
+  max-width: clamp(280px, 51svh, 420px);
+  margin: 0 auto;
+}
+@media (min-width: 1500px) {
+  .scene :global(.tide-stage) {
+    right: 4%;
+    mask-image:
+      linear-gradient(90deg, transparent 15%, black 48%, black 92%, transparent),
+      linear-gradient(transparent, black 6%, black 90%, transparent);
+  }
+}
+@media (max-width: 899px) {
+  .hero:global(#top) {
+    min-height: auto;
+    padding: 68px var(--gutter) 42px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    height: clamp(290px, 84vw, 445px);
+  }
+  .scene :global(.tide-stage) {
+    width: clamp(512px, 151vw, 800px);
+    right: 50%;
+    transform: translate(70%, -50%);
+    mask-image:
+      linear-gradient(transparent, black 6%, black 84%, transparent),
+      linear-gradient(90deg, transparent, black 24%, black 95%, transparent);
+  }
+  .controls {
+    bottom: 8px;
+    right: 14px;
+    gap: 6px;
+  }
+  .book {
+    width: 100%;
+    right: auto;
+    bottom: 0;
+  }
+  .hero[data-album="true"] .scene {
+    height: clamp(420px, 122vw, 548px);
+  }
+  .book :global(.album) {
+    max-width: 340px;
+    width: clamp(245px, 72vw, 340px);
+    margin: 0 auto 68px;
+  }
+  .hero[data-album="true"] .controls {
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .kicker {
+    font-size: clamp(9px, 2.5vw, 12px);
+    gap: 10px;
+    letter-spacing: 0.06em;
+  }
+  .kicker span {
+    width: 21px;
+  }
+  .hero:global(#top) h1 {
+    font-size: clamp(38px, 13vw, 96px);
+    margin: 0.32em 0 0.34em;
+    white-space: nowrap;
+  }
+  .hero h1 em {
+    display: inline-block;
+    padding: 0 0.09em 0 0;
+  }
+  .intro {
+    max-width: 40ch;
+    font-size: clamp(16px, 4.1vw, 19px);
+  }
+  .actions {
+    margin: 21px 0;
+    gap: 8px;
+  }
+  .actions a {
+    font-size: 15px;
+    padding: 0 16px;
+    gap: 9px;
+    min-height: 46px;
+  }
+  .socials {
+    font-size: 14px;
+    gap: 17px;
+  }
+  .socials a {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .socials {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .actions a {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  .controls .pause {
+    display: none;
+  }
+  .scene :global(.tide-stage) {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book:not([hidden]) {
+    animation: emerge 0.52s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  @keyframes emerge {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.94);
+    }
+  }
+}

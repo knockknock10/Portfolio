@@ -22,7 +22,7 @@ const topics: Record<string, string> = {
   top: "home sanjeev kumar",
   work: "projects",
   research: "sembind audio paper speech watermarking",
-  "open-source": "apache camel k jenkins kestra pull requests",
+  "open-source": "apache camel k jenkins kestra pull requests rollback deployment kubernetes",
   profiles: "leetcode codeforces hackerrank",
   experience: "internships ccc digital",
   gallery: "photos campus",
