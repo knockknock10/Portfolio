@@ -43,12 +43,22 @@ test("keeps fallback originals when another photo was optimized successfully", (
   assert.equal(exists("gallery/fallback.png"), true)
 })
 
+test("removes build-time gallery metadata while retaining fallback photos", (t) => {
+  const exists = exportFixture(t, [
+    "gallery/photo.jpg",
+    "gallery/README.md",
+    "gallery/captions.json",
+    "gallery-opt/photo.jpg.thumb.webp",
+  ])
+  assert.equal(exists("gallery/photo.jpg"), true)
+  assert.equal(exists("gallery-opt/photo.jpg.thumb.webp"), true)
+  assert.equal(exists("gallery/README.md"), false)
+  assert.equal(exists("gallery/captions.json"), false)
+})
+
 for (const variant of ["thumb", "full"]) {
   test(`keeps the original if only its ${variant} variant is available`, (t) => {
-    const exists = exportFixture(t, [
-      "gallery/photo.jpg",
-      `gallery-opt/photo.jpg.${variant}.webp`,
-    ])
+    const exists = exportFixture(t, ["gallery/photo.jpg", `gallery-opt/photo.jpg.${variant}.webp`])
     assert.equal(exists("gallery/photo.jpg"), true)
     assert.equal(exists(`gallery-opt/photo.jpg.${variant}.webp`), true)
   })
