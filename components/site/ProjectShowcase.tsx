@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
 import { publicUrl } from "@/lib/public-url"
 import { useLiveGithub } from "./useLiveGithub"
 import { Reveal } from "./Reveal"
+import { ProjectDiagram } from "./ProjectDiagram"
 import { projects } from "./Work"
 
 /**
@@ -75,7 +76,7 @@ export function ProjectShowcase({ repoCount: builtRepoCount }: { repoCount: numb
 
   const p = projects[active]
   const host = (() => { try { return new URL(p.links[0].href).host } catch { return "" } })()
-  const steps = p.steps?.items ?? []
+
 
   return (
     <section className="gl-pj" id="work" aria-labelledby="work-title">
@@ -84,10 +85,10 @@ export function ProjectShowcase({ repoCount: builtRepoCount }: { repoCount: numb
           <div className="sk-head">
             <div>
               <p className="sk-eyebrow">Selected work</p>
-              <h2 className="sk-h2" id="work-title">Things I&apos;ve built</h2>
+              <h2 className="sk-h2" id="work-title">Inside my projects</h2>
             </div>
             <p className="sk-lede">
-              Pick a project to see what it does, how it is put together, and where to try it or read the code.
+              Follow an issue through Aevor, trace a branch in CommitHub or open a live demo.
             </p>
           </div>
         </Reveal>
@@ -129,17 +130,7 @@ export function ProjectShowcase({ repoCount: builtRepoCount }: { repoCount: numb
                       <figcaption>{p.image.caption}</figcaption>
                     </figure>
                   ) : (
-                    <div className="gl-pj__flow">
-                      <p>{p.steps?.title ?? "How it fits together"}</p>
-                      <ol>
-                        {steps.map((s, j) => (
-                          <li key={s} style={{ ["--j" as string]: j }}>
-                            <span>{String(j + 1).padStart(2, "0")}</span>
-                            <em>{s}</em>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
+                    <ProjectDiagram key={p.title} project={p} />
                   )}
                 </div>
                 <div className="gl-pj__body">

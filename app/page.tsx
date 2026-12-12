@@ -1,265 +1,290 @@
-import { getContent } from "@/lib/content.server"
-import { publicUrl } from "@/lib/public-url"
-import { Signal } from "./Signal"
-import { Rollback } from "./Rollback"
-import "./index.css"
+import { Header, type NavLink } from "@/components/site/Header"
+import { Hero, type Fact } from "@/components/site/Hero"
+// import { Work } from "@/components/site/Work" // replaced by ProjectScroll; kept for reference
+// import { Research } from "@/components/site/Research" // replaced by ResearchShowcase; kept for reference
+import { ResearchShowcase } from "@/components/site/ResearchShowcase"
+// import { OpenSource } from "@/components/site/OpenSource"
+// import { OpenSourceGlass } from "@/components/site/OpenSourceGlass" // replaced by OpenSourceShowcase
+import { OpenSourceShowcase } from "@/components/site/OpenSourceShowcase"
+import { LiquidField } from "@/components/site/LiquidField"
+import { Liquid } from "@/components/site/Liquid"
 
-const github = "https://github.com/knockknock10"
-const explore = publicUrl("/explore/")
-const changes = [
-  [
-    "Kestra",
-    "OpenEdge support for JDBC",
-    "I added queries and polling triggers for Progress OpenEdge, including conversions for its time and timestamp values.",
-    "kestra-io/plugin-jdbc",
-    "1147",
-  ],
-  [
-    "Jenkins",
-    "Quiet mode for coverage reports",
-    "I added a switch to suppress routine log messages while keeping errors and quality gate results visible.",
-    "jenkinsci/coverage-plugin",
-    "891",
-  ],
+// import { Scene3D } from "@/components/site/Scene3D" // earlier ball-pit scene, kept for reference
+// import { Cosmos3D } from "@/components/site/Cosmos3D" // floating shapes removed (owner preference); kept for reference
+import { Interactions } from "@/components/site/Interactions"
+import { Premium } from "@/components/site/Premium"
+import { Marquee } from "@/components/site/Marquee"
+import { Glance } from "@/components/site/Glance"
+import { Kinetic } from "@/components/site/Kinetic"
+import { Motion } from "@/components/site/Motion"
+// import { Scramble } from "@/components/site/Scramble"  // heading letter-scramble switched off: it flashed random letters at readers
+import { Headed } from "@/components/site/Headed"
+// import { ProjectScroll } from "@/components/site/ProjectScroll" // pinned scroll version, replaced
+import { ProjectShowcase } from "@/components/site/ProjectShowcase"
+import { Terminal } from "@/components/site/Terminal"
+import { Ask } from "@/components/site/Ask"
+import { SideRail } from "@/components/site/SideRail"
+import { LetterField } from "@/components/site/LetterField"
+import { PortraitDepth } from "@/components/site/PortraitDepth"
+import { DepthCards } from "@/components/site/DepthCards"
+import { Statement } from "@/components/site/Statement"
+import { AmbientTone } from "@/components/site/AmbientTone"
+// import { CursorLens } from "@/components/site/CursorLens" // Preserved, intentionally inactive: no pointer-following cursor effect.
+import { Certificates, type CertificateView } from "@/components/site/Certificates"
+import { SkillsGlass } from "@/components/site/SkillsGlass"
+import { getCertificationsData } from "@/lib/certifications"
+import { getCredly } from "@/lib/credly.server"
+import { Experience } from "@/components/site/Experience"
+// import { Skills } from "@/components/site/Skills"
+// import { Practice } from "@/components/site/Practice" // replaced by CodingProfiles
+import { CodingProfiles, GithubProfile } from "@/components/site/CodingProfiles"
+import { About } from "@/components/site/About"
+import { Contact, type ContactLink } from "@/components/site/Contact"
+import { SiteFooter } from "@/components/site/Footer"
+import { getContent } from "@/lib/content.server"
+import { getSignalsData } from "@/lib/signals"
+import { getResearchData } from "@/lib/research"
+import { getInternshipsData } from "@/lib/internships"
+import { getUpstream } from "@/lib/upstream.server"
+import { publicUrl } from "@/lib/public-url"
+import { getGallery } from "@/lib/gallery"
+import { Gallery } from "@/components/site/Gallery"
+
+const links: NavLink[] = [
+  { id: "work", label: "Work" },
+  { id: "research", label: "Research" },
+  { id: "open-source", label: "Open source" },
+  { id: "github", label: "GitHub" },
+  { id: "profiles", label: "Practice" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "certificates", label: "Certificates" },
+  { id: "gallery", label: "Moments" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ]
-const builds = [
-  [
-    "Aevor",
-    "Go, PostgreSQL, FastAPI",
-    "How much of a repository does an agent need to fix one issue? Aevor limits the context it reads, proposes a diff and checks the change with the project’s own tools. A person reviews it before publication.",
-    "https://github.com/Aevor/platform",
-  ],
-  [
-    "CommitHub",
-    "Node.js, MongoDB, Socket.io",
-    "I rebuilt the pull request workflow to understand where permissions belong. The server checks roles on each operation, and WebSockets keep reviewers in sync as the branch changes.",
-    github + "/CommitHub",
-  ],
-  [
-    "ConvergenceGuard",
-    "Microservices, service design",
-    "I’m exploring what happens when checkout spans three services. The scaffold separates inventory, orders and payments. The next question is how to coordinate them when one fails.",
-    github + "/ConvergenceGuard",
-  ],
-]
-function Mark() {
+
+function socialUrl(socials: { platform: string; url: string | null }[] | null, match: RegExp) {
+  return socials?.find((item) => match.test(item.platform) && item.url)?.url ?? null
+}
+
+export default async function HomePage() {
+  const content = getContent()
+  const signals = getSignalsData()
+  const research = getResearchData()
+  const internships = getInternshipsData()
+  const upstream = await getUpstream()
+  const credly = getCredly()
+  const norm = (text: string) =>
+    text.toLowerCase().replace(/\b(skill|training) badge\b/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+  const monthYear = (iso: string | null) => {
+    if (!iso) return null
+    const d = new Date(iso)
+    return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+  }
+  const used = new Set<string>()
+  const fromRecords: CertificateView[] = getCertificationsData().map((item) => {
+    const value = (field: string | "MISSING") => (field === "MISSING" ? null : field)
+    const file = value(item.certificateImage)
+    const key = norm(item.title)
+    const badge = credly.badges.find((b) => {
+      const n = norm(b.name)
+      return n.includes(key) || key.includes(n)
+    })
+    if (badge) used.add(badge.name)
+    return {
+      title: item.title,
+      issuer: value(item.issuer) ?? badge?.issuer ?? null,
+      date: value(item.issueDate) ?? monthYear(badge?.issuedAt ?? null),
+      sortDate: badge?.issuedAt ?? null,
+      credentialId: value(item.credentialId),
+      credentialUrl: value(item.credentialUrl) ?? badge?.url ?? null,
+      skills: Array.isArray(item.skillsCovered) ? item.skillsCovered : [],
+      verificationStatus: badge ? "verified" : item.verificationStatus,
+      badge: badge?.image ?? null,
+      file,
+      isPdf: file ? /\.pdf$/i.test(file) : false,
+    }
+  })
+  // Anything newly earned on Credly appears here without editing the site.
+  const fromCredly: CertificateView[] = credly.badges
+    .filter((b) => !used.has(b.name))
+    .map((b) => ({
+      title: b.name,
+      issuer: b.issuer,
+      date: monthYear(b.issuedAt),
+      sortDate: b.issuedAt,
+      credentialId: null,
+      credentialUrl: b.url,
+      skills: [],
+      verificationStatus: "verified" as const,
+      badge: b.image,
+      file: null,
+      isPdf: false,
+    }))
+  const certificates: CertificateView[] = [...fromRecords, ...fromCredly].sort(
+    (a, b) => (b.sortDate ?? "").localeCompare(a.sortDate ?? ""),
+  )
+
+  // Do not show navigation for a section that has no certificate entries.
+  const photos = getGallery()
+  const navLinks = links.filter((link) => (link.id !== "certificates" || certificates.length > 0) && (link.id !== "gallery" || photos.length > 0))
+
+  const name = content.identity.professionalName ?? content.identity.fullName ?? "Sanjeev Kumar"
+  const email = content.contact.email
+  const resumeHref = publicUrl(content.resumePath ?? "/resume.pdf")
+  const github = socialUrl(content.socials, /github/i)
+  const linkedin = socialUrl(content.socials, /linkedin/i)
+  const leetcode = socialUrl(content.socials, /leetcode/i)
+
+  // LeetCode figures stay in the practice section with their source snapshot date.
+  // The hero only carries contribution metrics built from the upstream PR index.
+  const factList: (Fact | null)[] = [
+    upstream.available ? { value: String(upstream.mergedCount), label: "pull requests merged upstream", live: "merged" as const } : null,
+    upstream.available ? { value: String(upstream.projectCount), label: "upstream projects contributed to", live: "projects" as const } : null,
+  ]
+  const facts = factList.filter((fact): fact is Fact => fact !== null)
+
+  const paper = research.find((item) => /sembind/i.test(item.title)) ?? research[0] ?? null
+  const otherResearch = research.filter((item) => item !== paper)
+
+  const contactLinks: ContactLink[] = [
+    github ? { label: "GitHub", detail: "knockknock10", href: github } : null,
+    linkedin ? { label: "LinkedIn", detail: "Sanjeev Kumar", href: linkedin } : null,
+    leetcode ? { label: "LeetCode", detail: "knockknock10", href: leetcode } : null,
+    { label: "Résumé", detail: "PDF", href: resumeHref },
+  ].filter((item): item is ContactLink => item !== null)
+
   return (
-    <a href="#top" className="mark" aria-label="Sanjeev Kumar, back to top">
-      <svg width="54" height="34" viewBox="0 0 54 34" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M26 2H10L1 11v8h15l-6 6H1v7h13l10-10V12H10l3-3h13zm1 0v30h8V21l9 11h10L40 16 54 2H43l-8 9V2z"
+    <>
+      <LiquidField />
+
+      {/* <Scene3D /> */}
+      {/* <Cosmos3D /> */}
+      <Interactions />
+      <Kinetic />
+      <Motion />
+      {/* <Scramble /> */}
+      <Liquid />
+      <SideRail sections={links} />
+      <LetterField />
+      <PortraitDepth />
+      <DepthCards />
+      <AmbientTone />
+      {/* <CursorLens /> Preserved but disabled: no pointer-following lens. */}
+      <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} />
+      <Premium
+        sections={navLinks.map(({ id, label }) => ({ id, label }))}
+        email={email}
+        resumeHref={resumeHref}
+        github={github}
+        linkedin={linkedin}
+      />
+      <main id="main-content" tabIndex={-1}>
+        <Hero photos={photos} email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} facts={facts} />
+        <Marquee
+          projects={upstream.available ? upstream.projects.map((project) => project.name) : []}
+          stack={["Go", "Java", "C++", "Python", "React", "Node.js", "MongoDB", "PostgreSQL", "Docker", "Linux"]}
         />
-      </svg>
-    </a>
-  )
-}
-export default function Home() {
-  const { contact, socials } = getContent()
-  const linkedin = socials?.find((s) => s.platform === "LinkedIn")?.url
-  return (
-    <div className="folio" id="top">
-      <header className="frame">
-        <Mark />
-        <nav aria-label="Portfolio">
-          <a href="#work">Work</a>
-          <a href="#research">Research</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="resume" href={publicUrl("/resume.pdf")}>
-          Résumé <span>↗</span>
-        </a>
-      </header>
-      <main id="main-content">
-        <section className="hero frame">
-          <div className="intro">
-            <div className="legend">
-              <i />
-              Software engineer
-            </div>
-            <h1>
-              Sanjeev
-              <br />
-              Kumar<em>.</em>
-            </h1>
-            <p>
-              I build backend systems and developer tools. I’ve contributed to Apache Camel K,
-              Kestra and Jenkins.
-            </p>
-            <div className="actions">
-              <a className="primary" href="#work">
-                View work <span>↓</span>
-              </a>
-              <a className="line" href={github}>
-                GitHub ↗
-              </a>
-            </div>
-          </div>
-          <Signal />
-        </section>
-        <section id="work" className="frame chapter">
-          <div id="open-source" className="legend">
-            <em>01</em> / Open source
-          </div>
-          <h2>
-            Merged upstream<em>.</em>
-          </h2>
-          <article className="pair feature">
-            <div>
-              <div className="legend">Apache Camel K &nbsp; / &nbsp; #6997</div>
-              <h3>What if a deployment fails halfway through?</h3>
-              <p>
-                A failed deployment could leave Kubernetes resources behind. I added a snapshot
-                before each change so Camel K can undo completed writes in reverse order. If the
-                rollback also fails, the operator gets both errors.
-              </p>
-              <a className="line" href="https://github.com/apache/camel-k/pull/6997">
-                Read the pull request ↗
-              </a>
-            </div>
-            <Rollback />
-          </article>
-          {changes.map(([org, title, body, repo, id]) => (
-            <article key={org} className="entry">
-              <div className="legend">{org}</div>
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-              <a className="line" href={`https://github.com/${repo}/pull/${id}`}>
-                PR #{id} ↗
-              </a>
-            </article>
-          ))}
-          <a className="more" href={explore + "#open-source"}>
-            Browse contributions →
-          </a>
-        </section>
-        <section id="research" className="night">
-          <div className="frame chapter">
-            <div className="legend">
-              <em>02</em> / Research
-            </div>
-            <h2>
-              SemBind<em>.</em>
-            </h2>
-            <div className="pair">
-              <div>
-                <h3>
-                  Where can you hide a watermark without changing what a speech recognizer hears?
-                </h3>
-                <p>
-                  I compared five ways to place a watermark across 2,620 LibriSpeech recordings. I
-                  expected a model’s understanding of speech to help. The simpler spectral method
-                  changed fewer Whisper tiny.en transcripts than the combined method at five of six
-                  strengths.
-                </p>
-                <div className="actions">
-                  <a className="line" href={publicUrl("/papers/SemBind.pdf")}>
-                    First-author manuscript ↗
-                  </a>
-                  <a className="line" href={github + "/SemBind_Audio"}>
-                    Code ↗
-                  </a>
-                </div>
-              </div>
-              <div className="wave" aria-hidden="true">
-                {Array.from({ length: 112 }, (_, i) => (
-                  <b
-                    key={i}
-                    style={{
-                      height:
-                        4 +
-                        Math.pow(Math.sin(i * 0.078), 2) * (42 + 39 * Math.cos(i * 0.54) ** 2) +
-                        9 * Math.sin(i * 1.5) ** 2 +
-                        "%",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="projects" className="frame chapter">
-          <div className="legend">
-            <em>03</em> / Projects
-          </div>
-          <h2>
-            On my workbench<em>.</em>
-          </h2>
-          {builds.map(([title, stack, body, url]) => (
-            <article key={title} className="entry">
-              <h3>{title}</h3>
-              <div>
-                <p>{body}</p>
-                <small>{stack}</small>
-              </div>
-              <a className="line" href={url}>
-                Source ↗
-              </a>
-            </article>
-          ))}
-          <a className="more" href={explore + "#work"}>
-            All projects and demos →
-          </a>
-        </section>
-        <section id="about" className="frame chapter pair bio">
-          <img
-            loading="lazy"
-            width="480"
-            height="540"
-            src={publicUrl("/images/sanjeev-portrait.webp")}
-            alt="Sanjeev Kumar on campus"
-          />
-          <div>
-            <div className="legend">
-              <em>04</em> / About me
-            </div>
-            <h2>
-              Hi, I’m Sanjeev<em>.</em>
-            </h2>
-            <p>
-              I study computer science at SRM University AP in Amaravati, India. I like the part of
-              engineering where a simple question gets complicated. If a write fails, how do we know
-              whether it reached the cluster? That question became a regression test for Camel K.
-            </p>
-            <p id="experience">
-              In summer 2026 I worked on a coding coach at CCC Digital, helping learners reason
-              through programming problems.
-            </p>
-            <div className="directory" id="skills">
-              {[
-                ["Experience", "experience"],
-                ["Skills", "skills"],
-                ["Certificates", "certificates"],
-                ["Coding profiles", "profiles"],
-                ["Photos", "gallery"],
-                ["Full portfolio", "top"],
-              ].map(([label, id]) => (
-                <a key={id} href={explore + "#" + id}>
-                  {label} ↗
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} />
+        {/* Previous workbench kept for reference, replaced by the scroll showcase:
+        <Work repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} /> */}
+        <ProjectShowcase repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} />
+        <Ask />
+        <Terminal
+          email={email}
+          github={github}
+          resumeHref={resumeHref}
+          snapshot={upstream.available ? { merged: upstream.mergedCount, open: upstream.openCount, orgs: upstream.projectCount, repos: typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null } : null}
+        />
+        {/* <Research paper={paper} other={otherResearch} /> */}
+        <ResearchShowcase paper={paper} other={otherResearch} />
+        {/*
+          Previous OpenSource section retained for reference, not rendered:
+          <OpenSource data={upstream} profileUrl={github ?? "https://github.com/knockknock10"} />
+        */}
+        {/* <OpenSourceGlass data={upstream} profileUrl={github ?? "https://github.com/knockknock10"} /> */}
+        <Statement
+          label="A question I took to Apache Camel K"
+          text="A deployment fails after Kubernetes has already saved a change. *What should we undo?*"
+        />
+        <OpenSourceShowcase data={upstream} profileUrl={github ?? "https://github.com/knockknock10"} />
+        <GithubProfile githubUrl={github ?? "https://github.com/knockknock10"} />
+        <CodingProfiles />
+        <Experience internships={internships} />
+        {/*
+          Previous Skills wrapper retained for reference, not rendered:
+          <Skills>
+            <Practice stats={signals.leetcode} snapshotDate={signals.snapshotDate} />
+          </Skills>
+        */}
+        <SkillsGlass>{null}</SkillsGlass>
+        {/* Practice moved to CodingProfiles:
+          <Practice stats={signals.leetcode} snapshotDate={signals.snapshotDate} /> */}
+        <Certificates items={certificates} profileUrl={credly.profile} syncedAt={credly.syncedAt} />
+        <Gallery photos={photos} />
+        <About location={content.contact.location} />
+        <Headed />
+        <Contact email={email} location={content.contact.location} links={contactLinks} />
       </main>
-      <footer id="contact">
-        <div className="frame chapter">
-          <div className="legend">05 / Contact</div>
-          <h2>Get in touch.</h2>
-          <a className="email" href={"mailto:" + contact.email}>
-            {contact.email} ↗
-          </a>
-          <div className="bottom">
-            <Mark />
-            <a href={github}>GitHub ↗</a>
-            {linkedin && <a href={linkedin}>LinkedIn ↗</a>}
-            <a href="#top">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
-    </div>
+      <SiteFooter name={name} />
+    </>
   )
 }
+
+// ---------------------------------------------------------------------------
+// Previous home page (kept for reference, not in use)
+// ---------------------------------------------------------------------------
+// import ResearchShowcase from "@/components/sections/ResearchShowcase";
+// import AchievementsShowcase from "@/components/portfolio/AchievementsShowcase";
+// import AboutShowcase from "@/components/portfolio/AboutShowcase";
+// import CodingShowcase from "@/components/portfolio/CodingShowcase";
+// import ContactShowcase from "@/components/portfolio/ContactShowcase";
+// import ExperienceShowcase from "@/components/portfolio/ExperienceShowcase";
+// import SkillsShowcase from "@/components/portfolio/SkillsShowcase";
+// import OpenSourceShowcase from "@/components/portfolio/OpenSourceShowcase";
+// import { HomeHero } from "@/components/portfolio/HomeHero";
+// import FeaturedWork from "@/components/portfolio/FeaturedWork";
+// import { getContent } from "@/lib/content.server";
+// import { getSignalsData } from "@/lib/signals";
+// import { getResearchData } from "@/lib/research";
+// import { getInternshipsData } from "@/lib/internships";
+// import { getCertificationsData } from "@/lib/certifications";
+//
+// export default async function HomePage() {
+//   const content = getContent();
+//   const signalsData = getSignalsData();
+//   const researchItems = getResearchData();
+//   const internships = getInternshipsData();
+//   const certifications = getCertificationsData();
+//   const fullName =
+//     content.identity.professionalName ||
+//     content.identity.fullName ||
+//     "Sanjeev Kumar";
+//
+//   return (
+//     <main className="home-page portfolio-home-page">
+//       <HomeHero fullName={fullName} socials={content.socials} email={content.contact.email} resumePath={content.resumePath || "/resume.pdf"} data={signalsData} />
+//
+//       <FeaturedWork />
+//
+//       <section id="research" className="portfolio-anchor" tabIndex={-1}>
+//         <ResearchShowcase items={researchItems} />
+//       </section>
+//
+//       <OpenSourceShowcase />
+//
+//       <ExperienceShowcase internships={internships} />
+//
+//       <SkillsShowcase />
+//
+//       <CodingShowcase data={signalsData} />
+//
+//       <AchievementsShowcase items={certifications} />
+//
+//       <AboutShowcase content={content} />
+//
+//       <ContactShowcase content={content} />
+//     </main>
+//   );
+// }

@@ -15,10 +15,10 @@ export function Glance({ merged: builtMerged, orgs: builtOrgs, projectCount }: P
   const orgs = live ? live.upstream.projectCount : builtOrgs
   const tiles = [
     merged !== null && orgs !== null
-      ? { n: String(merged), t: "fixes accepted into other teams' open-source projects", s: `across ${orgs} projects`, href: "#open-source" }
+      ? { n: String(merged), t: "pull requests merged upstream", s: `across ${orgs} projects`, href: "#open-source" }
       : null,
     { n: "1", t: "first-author research paper on protecting speech audio", s: "submitted, not yet published", href: "#research" },
-    { n: String(projectCount), t: "projects I am building or have shipped", s: "one live on the web", href: "#work" },
+    { n: String(projectCount), t: "projects I am building or have shipped", s: "code and demos", href: "#work" },
     { n: "3", t: "coding platforms where I practise: LeetCode, Codeforces and HackerRank", s: "profiles and ratings inside", href: "#profiles" },
   ].filter((x): x is { n: string; t: string; s: string; href: string } => x !== null)
 
@@ -28,8 +28,7 @@ export function Glance({ merged: builtMerged, orgs: builtOrgs, projectCount }: P
         <Reveal>
           <p className="sk-eyebrow" id="glance-title">At a glance</p>
           <p className="gl-glance__plain">
-            In plain words: I write the behind-the-scenes code that apps run on, help fix free software that many companies use,
-            and study how to protect and understand voice recordings.
+            I split my time between building tools, contributing upstream and studying how speech recognition responds to watermarks.
           </p>
         </Reveal>
         <Reveal delay={0.05}>

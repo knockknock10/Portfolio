@@ -43,8 +43,8 @@ export function ResearchShowcase({ paper }: { paper: ResearchItem | null; other:
       <div className="sk-wrap gl-rs__grid">
         <header className="gl-rs__head fx-left">
           <p className="sk-eyebrow">Research &amp; exploration</p>
-          <h2 id="research-title">Sound, space and temporal intelligence.</h2>
-          <p>From protecting speech content to building audio systems that remember how a scene changes over time. These are the questions I am working through.</p>
+          <h2 id="research-title">What does a machine hear?</h2>
+          <p>I study which details in a recording can change without altering a transcript, and which details a system needs to remember.</p>
         </header>
 
         <div className="gl-rs__stack">
@@ -64,8 +64,8 @@ export function ResearchShowcase({ paper }: { paper: ResearchItem | null; other:
                 </dl>
               ) : null}
               {/* Plain-words summary for non-specialist readers; the full abstract follows. */}
-              <p className="gl-rs__plain"><b>In plain words:</b> I tested where to hide a signal inside a speech recording so that it changes what a speech-recognition system hears as little as possible. A simple sound-based rule did better than a more complex combined one in most of the tests.</p>
-              {isText(paper.abstract) ? <p className="gl-rs__abstract">{paper.abstract}</p> : null}
+              <p className="gl-rs__plain">At <b>five of six</b> watermark strengths, choosing placement by spectrum alone changed fewer Whisper tiny.en transcripts than combining spectral and HuBERT signals.</p>
+              {isText(paper.abstract) ? <details className="paper-abstract"><summary>Full abstract</summary><p className="gl-rs__abstract">{paper.abstract}</p></details> : null}
               <ul className="gl-rs__tags">{(paper.tags ?? []).slice(0, 6).map((t) => <li key={t}>{t}</li>)}</ul>
               <div className="gl-rs__actions">
                 {pdf ? (

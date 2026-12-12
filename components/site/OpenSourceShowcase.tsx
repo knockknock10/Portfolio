@@ -27,13 +27,27 @@ export function OpenSourceShowcase({ data: snapshot, profileUrl }: { data: Upstr
       <div className="sk-wrap">
         <header className="gl-oss__head fx-clip">
           <p className="sk-eyebrow">Open source</p>
-          <h2 id="oss-title">Fixes that got merged.</h2>
-          <p>
-            Pull requests I have sent to projects other teams maintain. The three where most of my work landed come first, then every other project.
-            Each one links straight to the review, so you can read the code and the feedback yourself.
-          </p>
+          <h2 id="oss-title">Code in other people’s projects.</h2>
         </header>
-
+        <article className="merge-story gl-pane">
+          <div>
+            <p className="sk-eyebrow">Apache Camel K · Deployment rollback</p>
+            <h3>Put the cluster back the way we found it.</h3>
+            <p>I saved the previous state of Kubernetes resources before deployment. When a write fails, Camel K can work backwards, removing new resources and restoring the ones that were already there.</p>
+            <p>The regression test simulates an error after a write has persisted. That’s the case where simply stopping would leave the deployment half updated.</p>
+            <a className="gl-btn gl-btn--solid" href="https://github.com/apache/camel-k/pull/6997" target="_blank" rel="noreferrer">Review the patch #6997 ↗</a>
+          </div>
+          <div className="merge-others">
+            <a href="https://github.com/kestra-io/plugin-jdbc/pull/1147" target="_blank" rel="noreferrer">
+              <span>Kestra · #1147 ↗</span><strong>Progress OpenEdge support</strong>
+              <p>Queries, polling triggers and conversions for database time values.</p>
+            </a>
+            <a href="https://github.com/jenkinsci/coverage-plugin/pull/891" target="_blank" rel="noreferrer">
+              <span>Jenkins · #891 ↗</span><strong>Quieter coverage reports</strong>
+              <p>An option to hide routine messages while keeping errors and quality gate results visible.</p>
+            </a>
+          </div>
+        </article>
         {data.available ? (
           <>
             <div className="gl-oss__stats gl-pane fx-zoom">

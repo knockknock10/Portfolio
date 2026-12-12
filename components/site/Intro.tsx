@@ -1,11 +1,11 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { WaveField } from "./WaveField"
+import { Skyline } from "./Skyline"
 
 /**
  * The opening screen. Shown once per browser session (the inline script in the layout sets
- * data-intro="play" on <html>): the name, a counter, a field of ridge lines, then the page
+ * data-intro="play" on <html>): the name, a counter, the waterfront, then the page
  * lifts away. Click, a key press or the Enter button skips straight in.
  */
 export function Intro() {
@@ -37,7 +37,7 @@ export function Intro() {
       setTime(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }))
     clock()
 
-    const duration = 2300
+    const duration = 1850
     const startedAt = performance.now()
     let frame = 0
     let hold = 0
@@ -46,7 +46,7 @@ export function Intro() {
       const eased = 1 - Math.pow(1 - t, 3)
       setPercent(Math.round(eased * 100))
       if (t < 1) frame = requestAnimationFrame(tick)
-      else hold = window.setTimeout(finish, 650)
+      else hold = window.setTimeout(finish, 160)
     }
     frame = requestAnimationFrame(tick)
     buttonRef.current?.focus({ preventScroll: true })
@@ -72,9 +72,9 @@ export function Intro() {
 
   return (
     <div className="gl-open" data-leaving={leaving ? "true" : undefined} role="dialog" aria-label="Welcome" onClick={finish}>
-      <WaveField ink="241, 237, 229" accent="240, 124, 84" />
+      <Skyline opening />
       <div className="gl-open__top">
-        <span>Portfolio · 2026</span>
+        <span>Sanjeev Kumar / Portfolio</span>
         <span>
           Amaravati, India{time ? ` · ${time} IST` : ""}
         </span>
@@ -90,7 +90,7 @@ export function Intro() {
           </span>
         ))}
       </h1>
-      <p className="gl-open__role">Software engineering · Open source · Audio research</p>
+      <p className="gl-open__role">Backend engineering · Open source · Speech research</p>
       <div className="gl-open__bottom">
         <span className="gl-open__count" aria-hidden="true">
           {String(percent).padStart(3, "0")}

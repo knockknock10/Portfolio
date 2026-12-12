@@ -21,12 +21,12 @@ export function Contact({ email, location, links }: ContactProps) {
         <Reveal>
           <p className="sk-eyebrow">Contact</p>
           <h2 className="sk-contact__title" id="contact-title">
-            Let&apos;s talk about working together.
+            Write to me.
           </h2>
           {/* Previous contact copy retained; it advertised full-time availability and promised a reply to every message. */}
           <p className="sk-contact__lede">
             I&apos;m currently looking for software engineering internships, with a particular interest in New York.
-            Email is the best way to reach me; my GitHub, LinkedIn and résumé are below.
+            If your team works on developer tools or infrastructure, I’d love to hear what you’re building.
           </p>
           {email ? (
             <a className="sk-email gl-wave" href={`mailto:${email}`} aria-label={email}>

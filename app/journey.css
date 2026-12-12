@@ -1,0 +1,550 @@
+/* The same waterfront opens the portfolio and returns above the two city clocks. */
+.ny-view {
+  --sky: #c4dfff;
+  --sun: #fff6d1;
+  --lit: #d9efff;
+  --shore: #183762;
+  --water: #94bfe9;
+  color: #3866a2;
+  background: var(--sky);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+}
+.ny-view[data-light="dusk"] {
+  --sky: #ffe1ce;
+  --sun: #ff805a;
+  --lit: #ffdeaa;
+  --shore: #293251;
+  --water: #dfacaa;
+  color: #5b5d90;
+}
+.ny-view[data-light="night"] {
+  --sky: #18274a;
+  --sun: #faf2d6;
+  --lit: #ffc686;
+  --shore: #08162a;
+  --water: #385181;
+  color: #070f23;
+}
+.ny-view svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ny-ferry {
+  transform: translateX(29%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-ferry {
+    animation: ferry-crossing 45s linear -15s infinite;
+  }
+  @keyframes ferry-crossing {
+    from {
+      transform: translateX(-9%);
+    }
+    to {
+      transform: translateX(106%);
+    }
+  }
+  .sk-reveal[data-visible="true"] .ny-view svg {
+    animation: city-arrives 1.65s var(--water-ease) both;
+  }
+  @keyframes city-arrives {
+    from {
+      transform: translateY(12%);
+      opacity: 0.15;
+    }
+  }
+}
+html body .gl-open {
+  background: #0d1b36;
+  color: #f5f8ff;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+html body .gl-open .ny-opening {
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  border-radius: 0;
+  background: none;
+  color: #699dea;
+  --sky: #0d1b36;
+  --shore: #4772b9;
+  --lit: #fff3cd;
+  --water: #345799;
+  --sun: #ffae8d;
+  mask-image: linear-gradient(90deg, transparent 12%, #000 83%);
+}
+.ny-opening svg {
+  margin-left: 24%;
+  width: 93%;
+}
+html body .gl-open__name {
+  align-self: center;
+  font-size: clamp(4.4rem, min(14vw, 24vh), 13rem);
+  letter-spacing: -0.065em;
+}
+.gl-open__line:last-child {
+  font: italic 1em/0.92 var(--font-display);
+  color: #b3d0ff;
+  padding-right: 0.1em;
+}
+.gl-open__line:last-child i {
+  font-style: inherit;
+}
+html body .gl-open__bottom {
+  color: white;
+  background: #0d1b36;
+  padding: 12px 16px;
+  border-radius: 40px;
+}
+html body .gl-open__count {
+  font: 500 17px var(--font-mono);
+  padding-left: 8px;
+}
+html body .gl-open__enter {
+  background: white;
+}
+html body .gl-open__role {
+  opacity: 1;
+  width: fit-content;
+  background: #0d1b36;
+  padding: 4px 0;
+}
+html body .gl-open__top {
+  font: 12px/1.4 var(--font-mono);
+  opacity: 1;
+  letter-spacing: 0.05em;
+}
+.gl-open__top span:last-child {
+  text-align: right;
+}
+html body .gl-headed__clocks {
+  justify-content: space-between;
+  margin-top: 0;
+}
+.gl-headed__clocks .gl-localtime:last-child {
+  text-align: right;
+}
+
+/* The first screen is a portrait spread. Keep the original liquid layers visible through paper. */
+html body .sk-hero {
+  background: linear-gradient(
+    170deg,
+    rgba(248, 250, 255, 0.86),
+    rgba(249, 250, 255, 0.58) 66%,
+    transparent
+  );
+  padding-top: clamp(108px, 9vw, 148px);
+}
+html body .sk-hero__grid {
+  gap: clamp(28px, 5vw, 80px);
+}
+html body .sk-hero h1 {
+  margin: 0.23em 0 0.24em -0.045em;
+  line-height: 0.91;
+  font-size: clamp(4.4rem, 10.35vw, 9.8rem);
+}
+html body .sk-hero h1 .gl-letters:last-child {
+  color: #1e50b9;
+  overflow: visible;
+}
+.sk-hero h1 .gl-letters:last-child i {
+  font-style: italic;
+}
+.sk-hero__lede a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #7798cb;
+  text-underline-offset: 4px;
+}
+.sk-hero__lede a:hover {
+  color: var(--accent-deep);
+}
+html body .sk-hero__lede {
+  max-width: 39ch;
+  text-wrap: pretty;
+}
+html body .sk-hero__kicker {
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+html body .album {
+  width: 92%;
+  max-width: 460px;
+  aspect-ratio: 0.82;
+  margin: 0 auto 24px;
+}
+html body .album .sk-portrait__photo,
+html body .album .sk-portrait__shape {
+  border-radius: clamp(22px, 3vw, 42px);
+  animation: none;
+  border: 7px solid rgba(255, 255, 255, 0.89);
+  box-shadow:
+    0 24px 54px -22px #203a644f,
+    0 2px 9px #2e477e19;
+}
+html body .album .sk-portrait__photo {
+  transform: rotate(2.8deg);
+  background: #dbe6fa;
+}
+html body .album .sk-portrait__shape {
+  background: #fafbff;
+  transform: rotate(-6deg) translate(-2%, 1%);
+}
+.album::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 8%;
+  transform: rotate(8deg);
+  background: #a9c8fc;
+  border: 4px solid #ffffffd4;
+  box-shadow: 0 8px 30px #22457020;
+}
+html body .album .sk-portrait__photo img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  object-position: center;
+  transform: scale(1.06);
+  transition:
+    opacity 0.48s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html body .album .sk-portrait__photo img[data-current="true"] {
+  opacity: 1;
+  transform: none;
+}
+.album figcaption {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(48px);
+}
+.album-note {
+  position: absolute;
+  top: 5%;
+  left: -6%;
+  font: italic clamp(17px, 1.8vw, 25px)/1.2 var(--font-display);
+  transform: rotate(-8deg);
+  background: #fffef7;
+  box-shadow: 0 3px 15px #26396625;
+  padding: 7px 17px;
+  color: #17448e;
+}
+.album-strip {
+  position: absolute;
+  left: 50%;
+  bottom: -17px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 23px;
+  background: #f8fbffe6;
+  border: 1px solid white;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px #132d552d;
+}
+.album-strip button,
+.album-strip a {
+  box-sizing: border-box;
+  flex: none;
+  width: clamp(38px, 4vw, 48px);
+  aspect-ratio: 1;
+  border: none;
+  background: none;
+  padding: 3px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font: 500 22px var(--font);
+  color: var(--ink);
+}
+.album-strip img {
+  border-radius: 12px;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.album-strip button[aria-pressed="true"] {
+  outline: 2px solid #2455b6;
+  outline-offset: -1px;
+}
+.album-strip button:hover,
+.album-strip a:hover {
+  background: white;
+}
+.album-strip :focus-visible {
+  box-shadow: 0 0 0 4px #153473;
+}
+html body .sk-hero__explorer {
+  max-width: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 36px;
+  margin-top: clamp(50px, 6vw, 92px);
+}
+.sk-hero__explorer-head {
+  grid-column: 1;
+  padding-bottom: 0;
+}
+.sk-hero__focus {
+  grid-column: 1;
+}
+html body .sk-hero__focus-preview {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
+}
+.sk-hero__focus-preview a {
+  grid-row: 1/3;
+}
+html body .sk-hero__focus-preview p {
+  font-size: 0.92rem;
+}
+html body .sk-hero__focus-preview strong {
+  font-size: 1.1rem;
+}
+.paper-abstract summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 0;
+}
+@media (min-width: 900px) {
+  html body .sk-hero__grid {
+    grid-template-columns: 1.13fr 1fr;
+    min-height: min(680px, calc(100svh - 180px));
+  }
+}
+@media (max-width: 990px) {
+  html body .sk-hero__explorer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 899px) {
+  html body .sk-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body .sk-hero h1 {
+    font-size: clamp(4rem, 20vw, 8rem);
+  }
+  html body .album {
+    width: min(83%, 410px);
+    margin-top: 26px;
+  }
+  html body .sk-hero__links {
+    font-size: 0.92rem;
+    gap: 16px;
+  }
+  html body .sk-hero__actions {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  html body .sk-hero__actions a {
+    font-size: 0.89rem;
+    padding: 12px 15px;
+  }
+}
+@media (max-width: 650px) {
+  .ny-view svg {
+    width: 164%;
+    margin-left: -34%;
+  }
+  html body .gl-open .ny-opening {
+    bottom: 19%;
+    mask-image: none;
+  }
+  .ny-opening svg {
+    width: 155%;
+    margin-left: -27%;
+  }
+  html body .gl-open__name {
+    align-self: start;
+    margin-top: 10svh;
+    font-size: min(22vw, 14svh);
+  }
+  html body .gl-open__role {
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  html body .gl-open__top {
+    font-size: 10px;
+  }
+  html body .gl-open__bottom {
+    padding: 0;
+  }
+  .gl-headed__clocks .gl-localtime {
+    flex: 1;
+  }
+  .gl-headed__clocks .gl-localtime span {
+    font-size: 10px;
+  }
+  html body .sk-hero__kicker {
+    font-size: 0.78rem;
+  }
+  html body .sk-hero__focus {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+  }
+  html body .sk-hero__focus-chip {
+    justify-content: center;
+    padding: 7px 3px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .sk-hero__focus-index {
+    display: none;
+  }
+  .sk-hero__focus-chip svg {
+    width: 11px;
+  }
+  html body .sk-hero__focus-preview a {
+    grid-row: auto;
+  }
+}
+@media (max-height: 540px) {
+  html body .gl-open__name {
+    font-size: 16vh;
+    margin: 0;
+  }
+  .gl-open__role {
+    display: none;
+  }
+  html body .gl-open {
+    grid-template-rows: auto 1fr auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .album .sk-portrait__photo img {
+    transition: none;
+  }
+}
+html body .album .sk-portrait__photo {
+  filter: none;
+}
+.blueprint {
+  padding: clamp(16px, 2vw, 28px);
+  background-color: #122651;
+  background-image: radial-gradient(#94b4ff38 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-radius: 24px;
+  color: #fff;
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  min-height: 100%;
+}
+.blueprint > span,
+.merge-others span {
+  font: 600 12px/1.5 var(--font-mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.blueprint svg {
+  width: 100%;
+  display: block;
+  font-family: var(--font);
+}
+.blueprint p {
+  font-size: 16px;
+  line-height: 1.45;
+  min-height: 5.8em;
+  color: #f7faff;
+}
+.blueprint div {
+  display: flex;
+  gap: 8px;
+}
+.blueprint button {
+  flex: 1;
+  min-height: 43px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff5c;
+  border-radius: 13px;
+  color: white;
+  font: 500 14px var(--font-mono);
+  cursor: pointer;
+}
+.blueprint button:is(:hover, [aria-pressed="true"]) {
+  color: #163566;
+  background: #e6f1ff;
+}
+.blueprint button:focus-visible {
+  outline-color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blueprint circle {
+    transition:
+      r 0.35s,
+      fill 0.35s;
+  }
+  .blueprint p {
+    animation: gl-focus-settle 0.4s both;
+  }
+}
+.merge-story {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(22px, 5vw, 72px);
+  margin-bottom: 32px;
+  padding: clamp(22px, 4vw, 58px);
+}
+.merge-story h3 {
+  font-size: clamp(32px, 3.4vw, 54px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  margin: 20px 0;
+}
+.merge-story p:not(.sk-eyebrow) {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 12px 0;
+}
+.merge-story .gl-btn {
+  margin-top: 14px;
+}
+.merge-others {
+  display: grid;
+  gap: 12px;
+}
+.merge-others a {
+  display: grid;
+  align-content: center;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 24px;
+  background: #ffffff9c;
+  box-shadow: var(--lg-rim);
+}
+.merge-others a:hover {
+  background: white;
+}
+.merge-others strong {
+  font-weight: 560;
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-top: 14px;
+}
+.merge-others span {
+  color: #19449c;
+}
+@media (max-width: 820px) {
+  .merge-story {
+    grid-template-columns: 1fr;
+  }
+}
