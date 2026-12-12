@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { publicUrl } from "@/lib/public-url"
 import type { Photo } from "@/lib/gallery"
 import { Tide } from "./LiquidField"
@@ -19,6 +19,7 @@ type HeroProps = {
 export function Hero({ photos, email, github, linkedin, leetcode }: HeroProps) {
   const [album, setAlbum] = useState(false)
   const [paused, setPaused] = useState(false)
+  const photoSwitch = useRef<HTMLButtonElement>(null)
   const portrait = publicUrl("/images/sanjeev-portrait.webp")
   return (
     <section
@@ -27,14 +28,20 @@ export function Hero({ photos, email, github, linkedin, leetcode }: HeroProps) {
       aria-labelledby="hero-title"
       data-album={album}
     >
-      <div className={styles.scene}>
+      <div
+        className={styles.scene}
+        onKeyDown={(event) => {
+          if (album && event.key === "Escape") {
+            setAlbum(false)
+            photoSwitch.current?.focus({ preventScroll: true })
+          }
+        }}
+      >
         <Tide paused={paused || album} />
-        <div className={styles.book} id="photo-book" hidden={!album}>
-          <PortraitBook photos={photos} portrait={portrait} />
-        </div>
         <div className={styles.controls}>
           <button
             type="button"
+            ref={photoSwitch}
             aria-controls="photo-book"
             aria-expanded={album}
             onClick={() => setAlbum(!album)}
@@ -71,6 +78,9 @@ export function Hero({ photos, email, github, linkedin, leetcode }: HeroProps) {
             </button>
           )}
         </div>
+        <div className={styles.book} id="photo-book" hidden={!album}>
+          <PortraitBook photos={photos} portrait={portrait} />
+        </div>
       </div>
       <div className={`sk-wrap ${styles.copy}`}>
         <p className={styles.kicker}>
@@ -83,6 +93,7 @@ export function Hero({ photos, email, github, linkedin, leetcode }: HeroProps) {
           I build backend systems and developer tools. I added deployment rollback to{" "}
           <a href="#open-source">Apache Camel K&nbsp;↘</a>
         </p>
+        <p className={styles.availability}>Open to software engineering internships</p>
         <div className={styles.actions}>
           <a href="#work" data-magnetic>
             Explore work <ArrowRight />

@@ -516,27 +516,6 @@ html body main .gl-btn[data-primary="true"]:hover {
   background: #0a0a0c;
   color: #f9f6f2;
 }
-.waterline > p {
-  width: calc(100% - 2 * var(--gutter));
-  margin: 0 auto 20px;
-  max-width: var(--maxw);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #dfd8d0;
-  font-size: 15px;
-}
-.waterline > p::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: #fbd198;
-  box-shadow:
-    0 0 0 4px #f6ce9f14,
-    0 0 14px #ffd39f75;
-}
 .highlights,
 .tool-pair {
   position: relative;

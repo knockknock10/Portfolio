@@ -10,8 +10,12 @@
   display: grid;
   align-items: center;
   min-height: clamp(680px, 100svh, 920px);
-  padding: 112px var(--gutter) 58px;
+  padding: 106px var(--gutter) 54px;
   overflow: clip;
+}
+.hero :focus-visible {
+  outline: 2px solid #ffdeac;
+  outline-offset: 4px;
 }
 .hero ::selection {
   color: #171414;
@@ -34,6 +38,7 @@
   mask-image:
     linear-gradient(90deg, transparent 12%, black 48%, black 99%, transparent),
     linear-gradient(transparent, black 6%, black 90%, transparent);
+  -webkit-mask-composite: source-in;
   mask-composite: intersect;
   transition: opacity 0.46s;
 }
@@ -185,6 +190,26 @@
   width: 18px;
   height: 18px;
 }
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dfd8d0;
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 18px;
+}
+.availability::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #fbd198;
+  box-shadow:
+    0 0 0 4px #f6ce9f14,
+    0 0 14px #ffd39f75;
+}
 .socials a:hover {
   color: var(--champagne);
 }
@@ -261,7 +286,9 @@
   .scene :global(.tide-stage) {
     width: clamp(512px, 151vw, 800px);
     right: 50%;
-    transform: translate(70%, -50%);
+    /* The sculpted letter is centred 70% across the source frame. */
+    min-width: 0;
+    transform: translate(30%, -50%);
     mask-image:
       linear-gradient(transparent, black 6%, black 84%, transparent),
       linear-gradient(90deg, transparent, black 24%, black 95%, transparent);
@@ -274,6 +301,7 @@
   .book {
     width: 100%;
     right: auto;
+    left: 0;
     bottom: 0;
   }
   .hero[data-album="true"] .scene {
@@ -315,6 +343,10 @@
   .intro {
     max-width: 40ch;
     font-size: clamp(16px, 4.1vw, 19px);
+  }
+  .availability {
+    font-size: clamp(12px, 3.3vw, 15px);
+    margin-top: 12px;
   }
   .actions {
     margin: 21px 0;

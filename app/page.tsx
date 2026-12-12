@@ -166,8 +166,9 @@ export default async function HomePage() {
       <Premium />
       <main id="main-content" tabIndex={-1}>
         <Hero photos={photos} email={email} github={github} linkedin={linkedin} leetcode={leetcode} />
-        <div className="waterline"><p>Open to software engineering internships</p>
-        <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} /></div>
+        <div className="waterline">
+          <Glance merged={upstream.available ? upstream.mergedCount : null} orgs={upstream.available ? upstream.projectCount : null} projectCount={5} />
+        </div>
         {/* Previous workbench kept for reference, replaced by the scroll showcase:
         <Work repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} /> */}
         <ProjectShowcase repoCount={typeof signals.github.totalRepos === "number" ? signals.github.totalRepos : null} />
