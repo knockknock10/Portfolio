@@ -34,6 +34,7 @@ Open http://localhost:3000.
 ```bash
 npm ci
 npm run lint
+npm test
 npx tsc --noEmit
 npm run build:pages
 ```
