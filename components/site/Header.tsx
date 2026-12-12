@@ -34,6 +34,26 @@ const topics: Record<string, string> = {
   tools: "terminal ask",
 }
 
+function CampusTime() {
+  const [time, setTime] = useState("")
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Kolkata",
+    })
+    const sync = () => setTime(clock.format(new Date()))
+    sync()
+    const timer = window.setInterval(sync, 15000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return (
+    <span className={styles.city}>
+      Amaravati<small>{time} IST</small>
+    </span>
+  )
+}
+
 export function Header({ name, links, resumeHref, email, github, linkedin }: Props) {
   const lenis = useLenis()
   const [active, setActive] = useState("top")
@@ -85,11 +105,7 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
     const toggle = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
-        if (
-          document.querySelector('[role="dialog"]:not(.gl-open)') ||
-          document.documentElement.dataset.intro === "play"
-        )
-          return
+        if (document.querySelector('[role="dialog"]')) return
         setOpen((value) => !value)
       }
     }
@@ -173,7 +189,7 @@ export function Header({ name, links, resumeHref, email, github, linkedin }: Pro
             onClick={(event) => go(event, "top")}
           >
             <img width="38" height="38" alt="" src={publicUrl("/favicon.svg")} />
-            <span>{name}</span>
+            {active === "top" ? <CampusTime /> : <span className={styles.name}>{name}</span>}
           </a>
           <nav
             ref={primary}

@@ -6,7 +6,6 @@ import { ResearchShowcase } from "@/components/site/ResearchShowcase"
 // import { OpenSource } from "@/components/site/OpenSource"
 // import { OpenSourceGlass } from "@/components/site/OpenSourceGlass" // replaced by OpenSourceShowcase
 import { OpenSourceShowcase } from "@/components/site/OpenSourceShowcase"
-import { LiquidField } from "@/components/site/LiquidField"
 import { Liquid } from "@/components/site/Liquid"
 
 // import { Scene3D } from "@/components/site/Scene3D" // earlier ball-pit scene, kept for reference
@@ -24,7 +23,6 @@ import { ProjectShowcase } from "@/components/site/ProjectShowcase"
 import { Terminal } from "@/components/site/Terminal"
 import { Ask } from "@/components/site/Ask"
 
-import { PortraitDepth } from "@/components/site/PortraitDepth"
 import { DepthCards } from "@/components/site/DepthCards"
 import { Statement } from "@/components/site/Statement"
 // import { CursorLens } from "@/components/site/CursorLens" // Preserved, intentionally inactive: no pointer-following cursor effect.
@@ -149,7 +147,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <LiquidField />
+      <div className="lq-field" aria-hidden="true" />
 
       {/* <Scene3D /> */}
       {/* <Cosmos3D /> */}
@@ -159,7 +157,6 @@ export default async function HomePage() {
       {/* <Scramble /> */}
       <Liquid />
 
-      <PortraitDepth />
       <DepthCards />
       {/* <CursorLens /> Preserved but disabled: no pointer-following lens. */}
       <Header name={name} links={navLinks} resumeHref={resumeHref} email={email} github={github} linkedin={linkedin} />

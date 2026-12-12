@@ -1,4 +1,3 @@
-import { Intro } from "@/components/site/Intro"
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { getContent } from "@/lib/content.server"
@@ -66,19 +65,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Picks the saved (or system) theme before first paint so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.theme="light"` }} />
-        {/* Plays the short opening curtain once per browser session; no-op without JS or storage. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(!location.hash&&!sessionStorage.getItem('gl-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='play';sessionStorage.setItem('gl-intro','1')}}catch(e){}",
-          }}
-        />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
-        {/* Earlier version: a plain curtain
-        <div className="gl-intro" aria-hidden="true"><span>Sanjeev Kumar</span></div> */}
-        <Intro />
         <a className="sk-skip" href="#main-content">
           Skip to content
         </a>

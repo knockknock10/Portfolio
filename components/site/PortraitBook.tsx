@@ -1,6 +1,7 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef, useState, type CSSProperties } from "react"
+import styles from "./Hero.module.css"
 import type { Photo } from "@/lib/gallery"
 
 const frames = [
@@ -28,10 +29,9 @@ export function PortraitBook({ photos, portrait }: { photos: Photo[]; portrait: 
   }
   const current = pictures[active] ?? pictures[0]
   return (
-    <figure className="sk-portrait album" data-tilt aria-label="My photographs">
-      <div className="sk-portrait__shape" aria-hidden="true" />
+    <figure className={styles.album} aria-label="My photographs">
       <div
-        className="sk-portrait__photo"
+        className={styles.photos}
         onPointerDown={(event) => {
           if (event.isPrimary && event.button === 0) {
             event.currentTarget.setPointerCapture(event.pointerId)
@@ -65,26 +65,19 @@ export function PortraitBook({ photos, portrait }: { photos: Photo[]; portrait: 
         ))}
       </div>
       <figcaption>
-        <span className="album-note" aria-live="polite">
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-          >
-            <path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
-            <circle cx="12" cy="13" r="4" />
-          </svg>
-          {current.label}
+        <span className={styles.caption} aria-live="polite" aria-atomic="true">
           <small>
             {String(active + 1).padStart(2, "0")} / {String(pictures.length).padStart(2, "0")}
           </small>
+          {current.label}
         </span>
         {pictures.length > 1 && (
-          <div className="album-strip" role="group" aria-label="Choose photograph">
+          <div
+            className={`album-strip ${styles.strip}`}
+            style={{ "--index": active } as CSSProperties}
+            role="group"
+            aria-label="Choose photograph"
+          >
             {pictures.map((picture, i) => (
               <button
                 type="button"
