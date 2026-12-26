@@ -76,6 +76,7 @@ export function Premium({ sections, email, resumeHref, github, linkedin }: Premi
   // Keyboard: open / close the menu.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
         setOpen((value) => !value)

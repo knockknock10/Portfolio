@@ -166,7 +166,7 @@ export default async function HomePage() {
       <Motion />
       {/* <Scramble /> */}
       <Liquid />
-      <SideRail sections={links} />
+      <SideRail sections={navLinks} />
       <LetterField />
       <PortraitDepth />
       <DepthCards />
@@ -181,7 +181,7 @@ export default async function HomePage() {
         linkedin={linkedin}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} facts={facts} />
+        <Hero email={email} resumeHref={resumeHref} github={github} linkedin={linkedin} leetcode={leetcode} facts={facts} moments={photos.slice(0, 3).map((photo) => photo.thumb)} />
         <Marquee
           projects={upstream.available ? upstream.projects.map((project) => project.name) : []}
           stack={["Go", "Java", "C++", "Python", "React", "Node.js", "MongoDB", "PostgreSQL", "Docker", "Linux"]}

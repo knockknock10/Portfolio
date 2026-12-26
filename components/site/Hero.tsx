@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { publicUrl } from "@/lib/public-url"
 import { useLiveGithub } from "./useLiveGithub"
-import { WaveField } from "./WaveField"
 import { ArrowRight, ArrowUpRight, Download, GitHub, LinkedIn, Code } from "./icons"
 
 export type Fact = { value: string; label: string; live?: "merged" | "projects" }
@@ -15,6 +14,7 @@ type HeroProps = {
   linkedin: string | null
   leetcode: string | null
   facts: Fact[]
+  moments: string[]
 }
 
 const focusAreas = [
@@ -41,7 +41,15 @@ const focusAreas = [
   },
 ]
 
-export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: builtFacts }: HeroProps) {
+export function Hero({
+  email,
+  resumeHref,
+  github,
+  linkedin,
+  leetcode,
+  facts: builtFacts,
+  moments,
+}: HeroProps) {
   const live = useLiveGithub()
   const facts = builtFacts.map((fact) =>
     live && fact.live === "merged"
@@ -55,13 +63,12 @@ export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: bui
 
   return (
     <section className="sk-hero" id="top" aria-labelledby="hero-title">
-      <WaveField />
       <div className="sk-wrap">
         <div className="sk-hero__grid">
-          <div>
-            <p className="sk-hero__kicker">Third-year computer science student · SRM University AP</p>
-            {/* Previous heading: <h1 id="hero-title"><span>Sanjeev</span><span>Kumar</span></h1>
-                Letters now rise one after another; the label keeps it readable for screen readers. */}
+          <div className="sk-hero__intro">
+            <p className="sk-hero__kicker">
+              Computer science <span>·</span> Year 3 <span>·</span> SRM University AP
+            </p>
             <h1 id="hero-title" aria-label="Sanjeev Kumar">
               {["Sanjeev", "Kumar"].map((word, line) => (
                 <span key={word} aria-hidden="true" className="gl-letters">
@@ -73,18 +80,27 @@ export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: bui
                 </span>
               ))}
             </h1>
+          </div>
+          <div className="sk-hero__bio">
             <p className="sk-hero__lede">
-              I build backend systems, get fixes merged into open-source projects other teams depend on, and research
-              how to protect and understand speech audio.
+              I build backend systems, contribute fixes to open source and research how to protect
+              speech with audio watermarks.
             </p>
-            {/* Previous line: Looking for a software engineering internship. */}
-            <p className="sk-hero__status">Looking for a software engineering internship, with a particular interest in New York.</p>
+            <p className="sk-hero__status">
+              Seeking a software engineering internship, especially in New York.
+            </p>
 
             <div className="sk-hero__actions">
               <a className="sk-btn sk-btn--solid" href="#work" data-magnetic>
                 See my work <ArrowRight />
               </a>
-              <a className="sk-btn" href={resumeHref} target="_blank" rel="noreferrer" data-magnetic>
+              <a
+                className="sk-btn"
+                href={resumeHref}
+                target="_blank"
+                rel="noreferrer"
+                data-magnetic
+              >
                 Résumé <Download />
               </a>
               {email ? (
@@ -92,36 +108,6 @@ export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: bui
                   Email me
                 </a>
               ) : null}
-            </div>
-
-            <div className="sk-hero__explorer">
-              <div className="sk-hero__explorer-head">
-                <span>Choose a thread to explore</span>
-                <span>01 — 03</span>
-              </div>
-              <nav className="sk-hero__focus" aria-label="Explore my focus areas">
-                {focusAreas.map((item, index) => (
-                  <a
-                    className="sk-hero__focus-chip"
-                    key={item.id}
-                    href={item.href}
-                    data-active={activeFocus === item.id}
-                    onMouseEnter={() => setActiveFocus(item.id)}
-                    onFocus={() => setActiveFocus(item.id)}
-                    onClick={() => setActiveFocus(item.id)}
-                  >
-                    <span className="sk-hero__focus-index">{String(index + 1).padStart(2, "0")}</span>
-                    <span>{item.label}</span>
-                    <ArrowUpRight />
-                  </a>
-                ))}
-              </nav>
-              <div className="sk-hero__focus-preview" aria-live="polite" key={selected.id}>
-                <span className="sk-hero__focus-preview-label">A little more about this thread</span>
-                <strong>{selected.title}</strong>
-                <p>{selected.note}</p>
-                <a href={selected.href}>Explore this part <ArrowRight /></a>
-              </div>
             </div>
 
             <div className="sk-hero__links">
@@ -143,37 +129,76 @@ export function Hero({ email, resumeHref, github, linkedin, leetcode, facts: bui
             </div>
           </div>
 
-          <div className="sk-portrait" data-tilt>
-            <div className="sk-portrait__shape" aria-hidden="true" />
-            {/* Removed on request: the rotating text ring beside the portrait.
-            <svg className="gl-ring" viewBox="0 0 200 200" aria-hidden="true">
-              <defs>
-                <path id="gl-ring-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-              </defs>
-              <text>
-                <textPath href="#gl-ring-path">Open to internships · Backend · Open source · Speech research · </textPath>
-              </text>
-            </svg>
-            */}
-            <div className="sk-portrait__photo">
+          <div className="sk-portrait">
+            <div className="portrait-lens">
               <img
-                src={publicUrl("/images/sanjeev-portrait.webp")}
-                width={880}
-                height={1320}
-                alt="Sanjeev Kumar standing on a metro platform"
-                fetchPriority="high"
+                className="lens-ring lens-ring--back"
+                src={publicUrl("/images/orbit.webp")}
+                alt=""
+              />
+              <div className="lens-photo">
+                <img
+                  src={publicUrl("/images/sanjeev-portrait.webp")}
+                  width={960}
+                  height={1280}
+                  alt="Sanjeev Kumar on campus in a blue shirt"
+                  fetchPriority="high"
+                />
+              </div>
+              <img
+                className="lens-ring lens-ring--front"
+                src={publicUrl("/images/orbit.webp")}
+                alt=""
+              />
+              <img className="lens-drop" src={publicUrl("/images/bead.webp")} alt="" />
+              <img
+                className="lens-drop lens-drop--near"
+                src={publicUrl("/images/bead.webp")}
+                alt=""
               />
             </div>
-            <div className="sk-portrait__signal sk-portrait__signal--top" aria-live="polite">
-              <span>Currently exploring</span>
-              <strong>{selected.label}</strong>
-              <small>{selected.note}</small>
-            </div>
-            <div className="sk-portrait__signal sk-portrait__signal--bottom">
-              {/* Status dot removed: no live-style indicators. <span className="sk-portrait__signal-dot" aria-hidden="true" /> */}
-              <strong>Building in public</strong>
-              <span>Code · research · systems</span>
-            </div>
+            {moments.length > 0 && (
+              <a className="lens-moments" href="#gallery">
+                <span aria-hidden="true">
+                  {moments.map((src) => (
+                    <img key={src} src={src} alt="" loading="lazy" width="32" height="32" />
+                  ))}
+                </span>
+                Moments <ArrowUpRight />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="sk-hero__explorer">
+          <div className="sk-hero__explorer-head">
+            <span>Explore my work</span>
+            <span>01 — 03</span>
+          </div>
+          <nav className="sk-hero__focus" aria-label="Explore my focus areas">
+            {focusAreas.map((item, index) => (
+              <a
+                className="sk-hero__focus-chip"
+                key={item.id}
+                href={item.href}
+                data-active={activeFocus === item.id}
+                onMouseEnter={() => setActiveFocus(item.id)}
+                onFocus={() => setActiveFocus(item.id)}
+                onClick={() => setActiveFocus(item.id)}
+              >
+                <span className="sk-hero__focus-index">{String(index + 1).padStart(2, "0")}</span>
+                <span>{item.label}</span>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </nav>
+          <div className="sk-hero__focus-preview" aria-live="polite" key={selected.id}>
+            <span className="sk-hero__focus-preview-label">{selected.label}</span>
+            <strong>{selected.title}</strong>
+            <p>{selected.note}</p>
+            <a href={selected.href}>
+              View {selected.label.toLowerCase()} <ArrowRight />
+            </a>
           </div>
         </div>
 
