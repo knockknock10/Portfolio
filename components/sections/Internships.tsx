@@ -15,7 +15,7 @@ function present(value: string | "MISSING"): value is string {
 
 function formatDates(start: string, end: string): string | null {
   if (!present(start) && !present(end)) return null
-  if (present(start) && present(end)) return start + " — " + end
+  if (present(start) && present(end)) return start === end ? start : start + " — " + end
   return present(start) ? start : end
 }
 

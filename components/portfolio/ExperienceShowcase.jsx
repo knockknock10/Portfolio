@@ -86,7 +86,7 @@ function internshipEvent(item, index) {
   const end = isPresent(item?.endDate) && item.endDate.toLowerCase() === "present" ? "Present" : shortDate(item?.endDate);
   const date = isResearchInternship
     ? "SUMMER · YEAR NOT RECORDED"
-    : start && end ? start + " — " + end : start || end || "DATES NOT RECORDED";
+    : start && end && start !== end ? start + " — " + end : start || end || "DATES NOT RECORDED";
   return {
     id: "experience-" + company.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + index,
     date,

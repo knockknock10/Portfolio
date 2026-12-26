@@ -3022,8 +3022,8 @@ The entries below describe work I have done outside my personal projects. Where 
     "role": "Software Intern",
     "location": "MISSING",
     "start date": "June 2026",
-    "end date": "July 2026",
-    "duration": "2 months",
+    "end date": "June 2026",
+    "duration": "MISSING",
     "summary": "Worked on an AI coding coach focused on helping people understand programming problems and work through possible solutions.",
     "responsibilities": [
       "Contributed to building the AI coding-coach application.",
@@ -3186,7 +3186,7 @@ Source: certificate files supplied by the owner and the owner's Credly profile (
 ### Work and university experience
 
 - IRHS official title, dates and duration — MISSING: the description records protocol design, workflow documentation and digital-outreach planning, but no official title or dates were supplied.
-- CCC Digital Pvt. Ltd. — Software Intern, June–July 2026, two months. Exact calendar days, location, team size and technology stack were not supplied.
+- CCC Digital Pvt. Ltd. — Software Intern, June 2026 only. Exact calendar days, duration, location, team size and technology stack were not supplied.
 - Team size, official organization links and logos — MISSING: no verified links or assets were provided.
 - The two entries are based on the user's account. Descriptive portfolio labels are not presented as employer-issued titles.
 
