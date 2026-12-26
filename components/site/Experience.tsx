@@ -8,7 +8,7 @@ function list(value: string[] | "MISSING"): string[] {
 function experiencePeriod(entry: Internship): string | null {
   const start = entry.startDate !== "MISSING" ? entry.startDate : null
   const end = entry.endDate !== "MISSING" ? entry.endDate : null
-  const period = start && end ? `${start} – ${end}` : start ? `${start} – Present` : null
+  const period = start && end ? (start === end ? start : `${start} – ${end}`) : start ? `${start} – Present` : null
   const duration = entry.duration !== "MISSING" ? entry.duration : null
   return [period, duration].filter(Boolean).join(" · ") || null
 }
